@@ -7,7 +7,7 @@ import { company } from '../data/site.js';
 const stops = [
   { label: 'Overview' },
   { n: '00', label: 'Inside', title: 'Every building is a system of systems.', body: 'Air, water, power and controls share one envelope, and most of them were never designed to talk to each other. We make them work as one.' },
-  { n: '01', label: 'Switchboards', title: 'Switchboards, designed and built in-house.', body: 'Mechanical services switchboards, from small control panels to main distribution boards, designed on AutoCAD and built to Form 3 in our own workshop.', href: '/capabilities/switchboard-design-manufacturing/' },
+  { n: '01', label: 'Switchboards', title: 'Switchboards, designed and built in‑house.', body: 'Mechanical services switchboards, from small control panels to main distribution boards, designed on AutoCAD and built to Form 3 in our own workshop.', href: '/capabilities/switchboard-design-manufacturing/' },
   { n: '02', label: 'Installation', title: 'Installed by our own crew.', body: 'Power and controls cabling, field devices and sensors, installed to AS/NZS 3000 by our own electricians, including live work in occupied buildings.', href: '/capabilities/mechanical-electrical-installation/' },
   { n: '03', label: 'Controls', title: 'Programmed by the people who designed it.', body: 'Siemens Apogee and multi-protocol building automation, engineered, programmed and commissioned in-house, from field device to head end.', href: '/capabilities/building-automation-controls/' },
   { n: '04', label: 'Plant', title: 'Plant that runs to the strategy, not the clock.', body: 'Air handling units, chillers and pumps sequenced for comfort and efficiency, with analytics that find the faults quietly wasting energy.', href: '/capabilities/energy-monitoring-analytics/' },
@@ -66,13 +66,13 @@ const stops = [
   .wt__veil {
     position: absolute; inset: 0; pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(244,243,240,.88) 0%, rgba(244,243,240,.62) 26%, rgba(244,243,240,0) 52%),
+      linear-gradient(90deg, rgba(244,243,240,.94) 0%, rgba(244,243,240,.8) 30%, rgba(244,243,240,0) 56%),
       linear-gradient(0deg, rgba(244,243,240,.7) 0%, rgba(244,243,240,0) 24%);
   }
   .wt__ui { position: relative; height: 100%; }
   .wt__cap {
     position: absolute; left: var(--gutter); bottom: clamp(56px, 11vh, 120px);
-    width: min(560px, calc(100% - 2 * var(--gutter)));
+    width: min(520px, calc(100% - 2 * var(--gutter)));
     opacity: 0; visibility: hidden; will-change: opacity, transform;
   }
   .wt__cap--hero { width: min(980px, calc(100% - 2 * var(--gutter))); opacity: 1; visibility: visible; bottom: clamp(56px, 12vh, 140px); }
@@ -88,8 +88,8 @@ const stops = [
   .wt__h { font-size: clamp(2rem, 3.6vw, 3.6rem); margin: 22px 0 20px; }
   .wt__body { color: var(--stone-2); font-size: var(--fs-lead); line-height: 1.45; max-width: 30em; margin-bottom: 26px; }
 
-  .wt__rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
-  .wt__rail button { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--stone-2); opacity: .55; transition: opacity .4s, color .4s; }
+  .wt__rail { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; padding: 14px 18px; background: rgba(244,243,240,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 2px; }
+  .wt__rail button { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--stone-2); opacity: .7; transition: opacity .4s, color .4s; }
   .wt__rail button i { width: 14px; height: 1px; background: currentColor; transition: width .5s var(--ease-out); }
   .wt__rail button:hover, .wt__rail button.is-on { opacity: 1; color: var(--stone); }
   .wt__rail button.is-on i { width: 34px; }
