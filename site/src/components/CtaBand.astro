@@ -1,9 +1,10 @@
 ---
 import Arrow from './Arrow.astro';
-interface Props { title?: string; lead?: string }
+interface Props { title?: string; lead?: string; image?: string }
 const {
   title = 'Let’s make your building work smarter.',
   lead = 'Tell us about your building, project or system. An engineer, not a call centre, will come back to you.',
+  image,
 } = Astro.props;
 const paths = [
   { t: 'Discuss a new project', d: 'Design, switchboards, installation and controls', q: 'project' },
@@ -14,7 +15,9 @@ const paths = [
 ---
 <section class="cta" aria-labelledby="cta-title">
   <div class="cta__bg media" aria-hidden="true">
-    <video src="/media/loop/hero-dusk.mp4" poster="/media/hero-building-sm.webp" muted playsinline loop preload="none" data-autoplay></video>
+    {image
+      ? <img src={image} alt="" loading="lazy" data-parallax="10" />
+      : <video src="/media/loop/hero-dusk.mp4" poster="/media/hero-building-sm.webp" muted playsinline loop preload="none" data-autoplay></video>}
   </div>
   <div class="cta__inner wrap">
     <p class="tag tag--signal"><span class="dot"></span>Start a conversation</p>
