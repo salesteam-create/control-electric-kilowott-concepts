@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/pages.css';
+import { projects } from '../../data/site.js';
+const feature = projects.find((p) => p.caseStudy)!;
+const gallery = projects.filter((p) => !p.caseStudy && p.img);
+const textOnly = projects.filter((p) => !p.img);
+---
+<Base title="Projects & Case Studies" description="Building automation, energy analytics and mechanical electrical projects across Canberra's research, government, commercial and cultural buildings, including the CSIRO Plant Phenomics Centre.">
+  <PageHero
+    code="Projects"
+    title="Proven across complex building environments."
+    lead="Research laboratories, national institutions, government offices and A-grade commercial buildings. Many of them upgraded live, while fully occupied."
+    image="/media/real/brindabella-park.webp"
+    note=""
+    crumbs={[{ label: 'Projects' }]}
+  />
+
+  <!-- featured case study -->
+  <section class="section on-paper">
+    <div class="wrap">
+      <SecHead index="01" label="Featured case study" />
+      <a href={`/projects/${feature.slug}/`} class="feat">
+        <div class="feat__media media"><img src={feature.img} alt="CSIRO Black Mountain site, Canberra" loading="lazy" data-parallax="10" /></div>
+        <div class="feat__body">
+          <span class="tag">{feature.client} · {feature.location} · {feature.year}</span>
+          <h2 class="h2">{feature.name}</h2>
+          <div class="feat__stat"><span class="feat__num">{feature.headlineStat.value}{feature.headlineStat.suffix}</span><span class="muted">{feature.headlineStat.label}</span></div>
+          <span class="arrow-link">Read the case study <Arrow /></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- gallery -->
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="02" label="Project portfolio" signal />
+      <div class="pgrid">
+        {gallery.map((p, i) => (
+          <figure class:list={['pcard', `pcard--${i % 5}`]} data-reveal="fade">
+            <div class="media"><img src={p.img} alt={p.name} loading="lazy" /></div>
+            <figcaption>
+              <span class="h3">{p.name}</span>
+              <span class="tag">{p.location} · {p.sector}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section hairline">
+    <div class="wrap">
+      <SecHead index="03" label="Recognised work" />
+      <div class="tgrid">
+        {textOnly.map((p) => (
+          <article class="tcard" data-reveal="fade">
+            <span class="tag">{p.location} · {p.sector}</span>
+            <h3 class="h3">{p.name}</h3>
+            <p class="muted">{p.note}</p>
+            {p.quote && <blockquote><p>“{p.quote.text}”</p><cite class="tag">{p.quote.by}</cite></blockquote>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Have a building like these?" />
+</Base>
+
+<style>
+  .feat { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .feat__media { aspect-ratio: 16 / 11; }
+  .feat__media img { height: 115%; }
+  .feat__body { display: grid; gap: 24px; }
+  .feat__stat { display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-block: 1px solid var(--line-ink); }
+  .feat__num { font-size: clamp(3.4rem, 6vw, 6rem); line-height: .9; color: var(--signal-ink); font-variation-settings: 'wdth' 120; letter-spacing: -0.05em; }
+  .feat:hover .h2 { color: var(--signal-ink); }
+  .pgrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(24px, 3vw, 48px) var(--col-gap); }
+  .pcard { margin: 0; display: grid; gap: 16px; }
+  .pcard figcaption { display: grid; gap: 8px; }
+  .pcard .media { aspect-ratio: 4 / 3; }
+  .pcard--0 { grid-column: 1 / span 7; } .pcard--0 .media { aspect-ratio: 16 / 10; }
+  .pcard--1 { grid-column: 9 / span 4; margin-top: 18vh; }
+  .pcard--2 { grid-column: 2 / span 5; }
+  .pcard--3 { grid-column: 8 / span 5; margin-top: 10vh; }
+  .pcard--4 { grid-column: 1 / span 6; }
+  .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
+  .tcard { display: grid; gap: 16px; align-content: start; padding: 32px; border: 1px solid var(--line); }
+  .tcard p { margin: 0; }
+  blockquote { margin: 8px 0 0; padding-left: 20px; border-left: 1px solid var(--signal); display: grid; gap: 10px; font-size: 1.1rem; line-height: 1.45; }
+  blockquote p { margin: 0; }
+  @media (max-width: 900px) {
+    .feat, .tgrid { grid-template-columns: 1fr; }
+    .pcard[class*='pcard--'] { grid-column: 1 / -1; margin-top: 0; }
+  }
+</style>

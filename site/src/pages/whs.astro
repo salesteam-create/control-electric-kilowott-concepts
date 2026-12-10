@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SecHead from '../components/SecHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import '../styles/pages.css';
+const certs = ['LVR / CPR', 'First Aid', 'Asbestos Awareness', 'EWP: scissor, boom, vertical and trailer lift', 'Manual Handling', 'Height Safety'];
+---
+<Base title="Work Health & Safety" description="Control & Electric's approach to work health and safety: an active WHS manager and safety committee, regular training and certified teams. NECA WHS award recipient 2022.">
+  <PageHero code="Work health & safety" title="Safe work is quality work." lead="We take the safety of our staff, our clients and the people around us seriously, on site and off." image="/media/real/team-training.webp" note="" crumbs={[{ label: 'WHS' }]} />
+  <section class="section on-paper">
+    <div class="wrap split">
+      <aside class="split__aside"><div class="sticky"><span class="tag">01 · Our approach</span></div></aside>
+      <div class="prose">
+        <p class="lead" style="color:var(--ink)">We don’t just adhere to the relevant WHS Regulations, Codes of Practice, Standards and Guidance Material. We make sure everyone on our team understands and contributes to our safety procedures through regular safety and specialist training.</p>
+        <p>An active WHS Manager and safety committee means our clients can be certain that all work by the Control &amp; Electric team is done in strict accordance with WHS practices, and that our qualified team has the skills and tools to respond safely to any situation.</p>
+        <p>In 2022 we were named a National Finalist for WHS and received the ACT Excellence in Action award for WHS from NECA.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="02" label="Team certifications" signal />
+      <ul class="caps">{certs.map((c) => <li data-reveal="fade">{c}</li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

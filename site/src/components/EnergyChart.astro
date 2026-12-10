@@ -1,0 +1,76 @@
+---
+// Real data: CSIRO HRPPC Building 5 monthly consumption (kWh), Table 1 of the
+// Control & Electric case study. SkySpark monitoring active from May 2016.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const y2015 = [296002, 272662, 288771, 265464, 284750, 289068, 280680, 274639, 278423, 301734, 289035, 281704];
+const y2016 = [265987, 254605, 286050, 271686, 268540, 242184, 245243, 233332, 210547, 217304, 226821, 220642];
+const y2017 = [216949, 198245, 218486, 197798];
+
+const W = 720, H = 400, P = { l: 56, r: 16, t: 24, b: 40 };
+const min = 180000, max = 320000;
+const x = (i: number) => P.l + (i / 11) * (W - P.l - P.r);
+const y = (v: number) => P.t + (1 - (v - min) / (max - min)) * (H - P.t - P.b);
+const path = (arr: number[]) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+const ticks = [200000, 240000, 280000, 320000];
+const monStart = x(4) - (x(1) - x(0)) / 2;
+---
+<figure class:list={['echart', { 'echart--compact': compact }]} data-echart>
+  <div class="echart__legend">
+    <span><i class="sw sw--base"></i>2015 baseline</span>
+    <span><i class="sw sw--16"></i>2016</span>
+    <span><i class="sw sw--17"></i>2017</span>
+    <span><i class="sw sw--zone"></i>SkySpark active</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Monthly energy consumption of CSIRO Building 5 in 2015, 2016 and early 2017. Consumption falls well below the 2015 baseline once SkySpark monitoring starts in May 2016.">
+    <rect class="echart__zone" x={monStart} y={P.t} width={W - P.r - monStart} height={H - P.t - P.b} />
+    <text class="echart__zt" x={monStart + 10} y={P.t + 18}>MONITORING FROM MAY 2016</text>
+    {ticks.map((t) => (
+      <g>
+        <line class="echart__grid" x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} />
+        <text class="echart__ax" x={P.l - 10} y={y(t) + 4} text-anchor="end">{t / 1000}k</text>
+      </g>
+    ))}
+    {months.map((m, i) => <text class="echart__ax" x={x(i)} y={H - 14} text-anchor="middle">{m}</text>)}
+    <path class="echart__line echart__line--base" d={path(y2015)} pathLength="1" />
+    <path class="echart__line echart__line--16" d={path(y2016)} pathLength="1" />
+    <path class="echart__line echart__line--17" d={path(y2017)} pathLength="1" />
+    {y2017.map((v, i) => <circle class="echart__dot" cx={x(i)} cy={y(v)} r="3.5" />)}
+  </svg>
+  <figcaption class="tag">kWh per month · Source: CSIRO HRPPC Building 5, Control &amp; Electric case study</figcaption>
+</figure>
+
+<style is:global>
+  .echart { margin: 0; display: grid; gap: 16px; }
+  .echart svg { width: 100%; height: auto; overflow: visible; }
+  .echart__legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mute-ink); }
+  .echart__legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 18px; height: 2px; display: inline-block; }
+  .sw--base { background: #9a9d9f; }
+  .sw--16 { background: var(--signal-ink); }
+  .sw--17 { background: var(--ink); }
+  .sw--zone { height: 10px; background: rgba(13,125,117,.12); }
+  .echart__zone { fill: rgba(13,125,117,.08); }
+  .echart__zt { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; fill: var(--signal-ink); }
+  .echart__grid { stroke: var(--line-ink); stroke-width: 1; }
+  .echart__ax { font-family: var(--f-mono); font-size: 11px; fill: var(--mute-ink); }
+  .echart__line { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .echart__line--base { stroke: #9a9d9f; stroke-dasharray: 0.006 0.008; }
+  .echart__line--16 { stroke: var(--signal-ink); stroke-width: 3; }
+  .echart__line--17 { stroke: var(--ink); stroke-width: 3; }
+  .echart__dot { fill: var(--ink); }
+  .js .echart:not(.is-drawn) .echart__line--16, .js .echart:not(.is-drawn) .echart__line--17 { stroke-dashoffset: 1; }
+  .echart.is-drawn .echart__line--16 { transition: stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1); }
+  .echart.is-drawn .echart__line--17 { transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) 1.8s; }
+  .js .echart:not(.is-drawn) .echart__dot { opacity: 0; }
+  .echart.is-drawn .echart__dot { transition: opacity .4s 3s; }
+  .figure-dark .echart__legend, .figure-dark .echart__ax { color: var(--stone-2); fill: var(--stone-2); }
+</style>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+  }), { threshold: 0.35 });
+  document.querySelectorAll('[data-echart]').forEach((el) => io.observe(el));
+</script>

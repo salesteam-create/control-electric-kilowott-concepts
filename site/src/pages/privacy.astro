@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import '../styles/pages.css';
+import { Content } from '../content/privacy.md';
+---
+<Base title="Privacy Policy" description="How Control & Electric Pty Ltd collects, uses, stores and discloses personal information under the Privacy Act 1988.">
+  <PageHero title="Privacy policy" image="/media/k-controller.webp" note="" short crumbs={[{ label: 'Privacy' }]} />
+  <section class="section on-paper">
+    <div class="wrap"><div class="prose legal"><Content /></div></div>
+  </section>
+</Base>
+<style is:global>
+  .legal h2 { font-size: 1.6rem; margin: 2em 0 .6em; line-height: 1.2; }
+  .legal h3 { font-size: 1.2rem; }
+  .legal ol { padding-left: 1.2em; list-style: decimal; }
+  .legal ol li::before { display: none; }
+  .legal ol li { padding-left: .3em; }
+  .legal a { text-decoration: underline; }
+</style>

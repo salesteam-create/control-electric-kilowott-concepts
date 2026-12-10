@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SecHead from '../components/SecHead.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import '../styles/pages.css';
+import { company, stats, awards } from '../data/site.js';
+
+const timeline = [
+  { y: '1980', t: 'Founded in Canberra', d: 'Established as a wholly Australian-owned electrical and controls contractor, starting with two people.' },
+  { y: '1985', t: 'Siemens Apogee', d: 'First Siemens Apogee Building Management and Control Systems installed. Four decades later, still our core platform.' },
+  { y: '2002', t: 'First NECA award', d: 'ACT winner in the specialist category, the first of many industry awards.' },
+  { y: '2016', t: 'Analytics', d: 'SkySpark fault detection program launched at CSIRO, delivering a 20% average reduction in monthly energy use.' },
+  { y: 'Today', t: 'Canberra & Newcastle', d: 'A team of more than 40 across two branches, and the appointed Siemens Building Technologies Solution Partner for both regions.' },
+];
+const specialties = [
+  'Switchboard design and manufacturing to Form 3',
+  'Design and electrical power schematics on AutoCAD',
+  'Energy management solutions',
+  'Fault detection and diagnostics',
+  'Energy monitoring',
+  'On-site power installation',
+  'Variable speed drive supply and installation',
+  'Building maintenance',
+  'Fume cupboard and laboratory controls',
+  'Room pressurisation and clean rooms',
+  'Medical gas alarm control',
+  'Medical air plant control',
+  'Controlled-environment rooms for plant growth',
+  'Industrial process control',
+  'Automotive spray booth control',
+  'Car park CO and NOx control systems',
+  'Carbon dioxide control systems',
+  'Lighting control',
+  'Cathodic protection',
+];
+const team = [
+  { n: 'Jason Burgess', r: 'Managing Director' },
+  { n: 'Rodney Bates', r: 'Director / Engineering Manager' },
+  { n: 'Chris Hart', r: 'Director / Construction Manager' },
+  { n: 'Rhys Browne', r: 'Director / Project Manager' },
+];
+---
+<Base title="About Us: Canberra Building Automation Specialists Since 1980" description="Control & Electric is a wholly Australian-owned electrical and controls contractor, established in Canberra in 1980 and a Siemens Building Technologies Solution Partner for Canberra and Newcastle.">
+  <PageHero
+    code={`Since ${company.founded}`}
+    title="Four decades of getting it right the first time."
+    lead="A wholly Australian-owned electrical and controls contractor. Our philosophy hasn’t changed since 1980: stay close to our clients, and deliver quality turnkey installations with minimum or zero defects."
+    image="/media/real/team-training.webp"
+    note=""
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section on-paper">
+    <div class="wrap">
+      <SecHead index="01" label="Our speciality" />
+      <p class="h2 about-statement" data-scrub-words>
+        We provide the total package of electrical and controls for mechanical HVAC installations: design drawings, switchboard manufacturing, electrical site installation, automatic controls, analytics, commissioning and back-up service, all under one roof.
+      </p>
+      <dl class="stats-row">
+        {stats.map((s) => <div data-reveal="fade"><dt><span data-count={s.value}>{s.value}</span>{s.suffix}</dt><dd>{s.label}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="02" label="Timeline" signal />
+      <ol class="tl">
+        {timeline.map((t) => (
+          <li class="tl__item" data-reveal="fade">
+            <span class="tl__y">{t.y}</span>
+            <div><h3 class="h3">{t.t}</h3><p class="muted">{t.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-ink-2">
+    <div class="wrap split">
+      <aside class="split__aside"><div class="sticky"><span class="tag">03 · Problem solvers</span><h2 class="h2" data-split>Bring us the difficult ones.</h2></div></aside>
+      <div class="prose">
+        <p class="lead" style="color:var(--stone)">Many of our best achievements have come from projects where clients brought their design problems to us. Our people and problem-solving skills let us design and custom-build equipment and control strategies that are cost-effective and practical.</p>
+        <p>Our experience spans hospitals, operating theatres, data centres, museums, galleries, high-security quarantine laboratories, factories and office buildings, including large BMCS installations performed live in occupied buildings where sensitivity to conditions, contents and occupants is paramount.</p>
+        <h3>Specialist capabilities</h3>
+        <ul class="caps" style="margin-top:20px">{specialties.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="04" label="Leadership" />
+      <div class="team-head">
+        <h2 class="h2" data-split>More than 100 years of combined industry experience.</h2>
+      </div>
+      <ul class="team">
+        {team.map((m) => <li data-reveal="fade"><span class="h3">{m.n}</span><span class="tag">{m.r}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-paper" id="awards">
+    <div class="wrap">
+      <SecHead index="05" label="Awards & referrals" />
+      <div class="split">
+        <aside class="split__aside"><div class="sticky">
+          <h2 class="h2" data-split>Recognised by our industry.</h2>
+          <blockquote class="refq">
+            <p>“I have been very impressed with their interest in extending BMS control beyond that seen in a standard HVAC system. I have also been very happy with their competence and responsiveness.”</p>
+            <cite class="tag">Project Manager, Trevor Pearcey House refurbishment, Bruce ACT</cite>
+          </blockquote>
+        </div></aside>
+        <ul class="awards">
+          {awards.map((a) => <li data-reveal="fade"><span class="tag">{a.year}</span><span>{a.title}</span><span class="tag">{a.org}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap partner-band">
+      <p class="tag tag--signal"><span class="dot"></span>Partner</p>
+      <p class="h2">Siemens Building Technologies Solution Partner for Canberra and Newcastle.</p>
+      <p class="muted">Full access to Siemens product support, engineering back-up, technical support and product training. Siemens is a founding member of the BACnet Manufacturers Association.</p>
+      <a class="arrow-link" href="/whs/">Our approach to safety <Arrow /></a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .about-statement { max-width: 26ch; font-size: clamp(1.9rem, 3.8vw, 4rem); line-height: 1.05; }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(56px, 8vw, 120px) 0 0; border-top: 1px solid var(--line-ink); }
+  .stats-row div { padding-top: 24px; }
+  .stats-row dt { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; letter-spacing: -0.04em; font-variation-settings: 'wdth' 118; }
+  .stats-row dd { margin: 10px 0 0; color: var(--mute-ink); max-width: 22ch; }
+  .tl { border-top: 1px solid var(--line); }
+  .tl__item { display: grid; grid-template-columns: minmax(160px, 1fr) 2fr; gap: 24px; padding: clamp(28px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
+  .tl__y { font-size: clamp(3rem, 7vw, 7rem); line-height: .85; letter-spacing: -0.05em; font-variation-settings: 'wdth' 120; color: var(--signal); }
+  .tl__item p { margin: 12px 0 0; max-width: 52ch; }
+  .team-head { margin-bottom: 48px; max-width: 900px; }
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .team li { display: grid; gap: 10px; padding: 26px 20px 26px 0; border-bottom: 1px solid var(--line); }
+  .refq { margin: 40px 0 0; padding-left: 20px; border-left: 1px solid var(--signal-ink); display: grid; gap: 12px; }
+  .refq p { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .awards { border-top: 1px solid var(--line-ink); }
+  .awards li { display: grid; grid-template-columns: 70px 1fr auto; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-ink); font-size: 1.1rem; }
+  .partner-band { display: grid; gap: 22px; max-width: 1100px; }
+  .partner-band p { margin: 0; }
+  @media (max-width: 900px) {
+    .stats-row, .team { grid-template-columns: 1fr 1fr; }
+    .tl__item { grid-template-columns: 1fr; }
+    .awards li { grid-template-columns: 56px 1fr; }
+    .awards li .tag:last-child { grid-column: 2; }
+  }
+</style>

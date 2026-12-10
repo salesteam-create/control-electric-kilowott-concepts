@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/pages.css';
+import { industries, services } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return industries.map((ind, i) => ({ params: { slug: ind.slug }, props: { ind, i } }));
+}
+const { ind, i } = Astro.props;
+const next = industries[(i + 1) % industries.length];
+const rel = {
+  'healthcare': ['building-automation-controls', 'mechanical-electrical-installation', 'service-maintenance-support'],
+  'government-defence': ['building-automation-controls', 'energy-monitoring-analytics', 'service-maintenance-support'],
+  'research-laboratories': ['building-automation-controls', 'energy-monitoring-analytics', 'service-maintenance-support'],
+  'data-centres': ['mechanical-electrical-installation', 'switchboard-design-manufacturing', 'service-maintenance-support'],
+  'cultural-institutions': ['building-automation-controls', 'energy-monitoring-analytics', 'service-maintenance-support'],
+  'commercial-property': ['energy-monitoring-analytics', 'building-automation-controls', 'service-maintenance-support'],
+  'industrial': ['switchboard-design-manufacturing', 'mechanical-electrical-installation', 'building-automation-controls'],
+}[ind.slug].map((s) => services.find((x) => x.slug === s));
+---
+<Base title={`${ind.name}: Building Automation & Controls`} description={`${ind.line} Control & Electric, Canberra and Newcastle.`} image={ind.img}>
+  <PageHero
+    code={`Industry ${String(i + 1).padStart(2, '0')}`}
+    title={ind.name}
+    lead={ind.line}
+    image={ind.img}
+    note="Illustrative"
+    crumbs={[{ label: 'Industries', href: '/industries/' }, { label: ind.name }]}
+  />
+
+  <section class="section on-paper">
+    <div class="wrap split">
+      <aside class="split__aside"><div class="sticky"><span class="tag">01 · What we deliver</span></div></aside>
+      <div>
+        <ul class="caps caps--ink">
+          {ind.points.map((p) => <li data-reveal="fade">{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="02" label="Relevant capabilities" signal />
+      <div class="related">
+        {rel.map((o) => (
+          <a href={`/capabilities/${o.slug}/`} data-reveal="fade">
+            <div class="media"><img src={o.poster.replace('.webp', '-sm.webp')} alt="" loading="lazy" /></div>
+            <span class="tag">{o.code}</span>
+            <span class="h3">{o.name}</span>
+            <span class="muted">{o.summary}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <a class="next" href={`/industries/${next.slug}/`}>
+    <img src={next.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" />
+    <span class="wrap next__in">
+      <span class="tag">Next industry</span>
+      <span class="h1">{next.name}</span>
+      <span class="arrow-link">Continue <Arrow /></span>
+    </span>
+  </a>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .caps--ink { border-color: var(--line-ink); }
+  .caps--ink li { border-color: var(--line-ink); font-size: clamp(1.1rem, 1.6vw, 1.5rem); padding-block: 24px; }
+  .caps--ink li::before { background: var(--signal-ink); }
+  .next { position: relative; display: block; height: 70vh; min-height: 420px; overflow: hidden; }
+  .next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; transition: transform 1.4s var(--ease-out), opacity .6s; }
+  .next:hover img { transform: scale(1.04); opacity: .6; }
+  .next__in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding-bottom: 56px; }
+</style>

@@ -1,0 +1,182 @@
+[
+  {
+    "page": "all pages (header)",
+    "url": "https://www.controlandelectric.com.au/wp-content/themes/twentyfourteen-child/images/logo.jpg",
+    "alt_or_caption": "Control Electric Logo"
+  },
+  {
+    "page": "all pages (site icon)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/cropped-Sharepoint-Image-270x270.png",
+    "alt_or_caption": "Site icon / favicon (also -32x32)"
+  },
+  {
+    "page": "all pages (hero slider)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/8-Brindabella-Cct-021.jpg",
+    "alt_or_caption": "8 Brindabella Cct"
+  },
+  {
+    "page": "all pages (hero slider)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Edmund-Barton-Building.png",
+    "alt_or_caption": "Edmund Barton Building"
+  },
+  {
+    "page": "all pages (hero slider)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Nat-Conference-Centre-Canberra1.jpg",
+    "alt_or_caption": "National Convention Centre Canberra"
+  },
+  {
+    "page": "all pages (hero slider)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/AWM.png",
+    "alt_or_caption": "Australian War Memorial"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/CSIRO.jpg",
+    "alt_or_caption": "CSIRO",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/CSIRO-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Siemens-HO.jpg",
+    "alt_or_caption": "Siemens Solution Partner",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/Siemens-HO-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Hotel-Realm.jpg",
+    "alt_or_caption": "Hotel Realm, 18 National Cct Barton",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Hotel-Realm-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Brindabella-aerial-05.jpg",
+    "alt_or_caption": "Brindabella Business Park",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Brindabella-aerial-05-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Edmund-Barton-Building-2.jpg",
+    "alt_or_caption": "The Edmund Barton Building",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/Edmund-Barton-Building-2-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/ (Our Portfolio)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/8-Brindabella-Cct-02.jpg",
+    "alt_or_caption": "08 Brindabella Cct",
+    "thumbnail_url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/8-Brindabella-Cct-02-150x150.jpg",
+    "note": "full-size URL derived by removing -150x150; not verified"
+  },
+  {
+    "page": "/services/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/Russell-Offices-Canberra-2.jpeg",
+    "alt_or_caption": "Russell Offices Canberra 2"
+  },
+  {
+    "page": "/services/energy-monitoring-and-analytics/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/test_cropped5.png",
+    "alt_or_caption": "sample_sparks — Analytic rules and identified ‘sparks’ (SkySpark screenshot)"
+  },
+  {
+    "page": "/services/energy-monitoring-and-analytics/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/EMC-Website1.jpg",
+    "alt_or_caption": "EMC Website (Siemens Energy Monitoring & Controlling screenshot)"
+  },
+  {
+    "page": "/services/building-automation/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/Siemens-Solutions-Partner-Logo.jpg",
+    "alt_or_caption": "Siemens Solutions Partner Logo"
+  },
+  {
+    "page": "/services/building-automation/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/buliding_automation_1.png",
+    "alt_or_caption": "buliding_automation_1"
+  },
+  {
+    "page": "/services/building-automation/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/buliding_automation_2.png",
+    "alt_or_caption": "buliding_automation_2"
+  },
+  {
+    "page": "/services/switchboard-design-and-assembly/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/Switchboard-Design-Assembly.jpg",
+    "alt_or_caption": "Switchboard Design Assembly",
+    "thumbnail_url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/Switchboard-Design-Assembly-300x250.jpg",
+    "note": "full-size linked from page"
+  },
+  {
+    "page": "/services/mechanical-electrical-and-controls-installation/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/P1030202.jpg",
+    "alt_or_caption": "P1030202 — Our Construction Team",
+    "thumbnail_url": "https://www.controlandelectric.com.au/wp-content/uploads/P1030202-225x300.jpg",
+    "note": "full-size linked from page"
+  },
+  {
+    "page": "/services/mechanical-electrical-and-controls-installation/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/Mechanical-Electrical-Construction.jpg",
+    "alt_or_caption": "Mechanical Electrical Construction",
+    "thumbnail_url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/05/Mechanical-Electrical-Construction-300x250.jpg",
+    "note": "full-size URL derived by removing -300x250; not verified"
+  },
+  {
+    "page": "/whs/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/2014/06/whs.jpg",
+    "alt_or_caption": "whs"
+  },
+  {
+    "page": "/whs/",
+    "url": "https://www.controlandelectric.com.au/wp-content/uploads/P1030197.jpg",
+    "alt_or_caption": "P1030197 — Company WHS Training",
+    "thumbnail_url": "https://www.controlandelectric.com.au/wp-content/uploads/P1030197-1024x768.jpg",
+    "note": "full-size linked from page"
+  },
+  {
+    "page": "/awards-referrals/",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Awards-Banner-2023.png",
+    "alt_or_caption": "Awards Banner 2023 (NECA and other awards 2002–2022; see awards-referrals.md for text)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Awards-banner.png",
+    "alt_or_caption": "Awards banner (2018 version, awards to 2017)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Awards.jpg",
+    "alt_or_caption": "awards (Nov 2016, 1640x418)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Awards2.jpg",
+    "alt_or_caption": "awards2 (Nov 2016, 1651x430)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/Awards2-1.jpg",
+    "alt_or_caption": "awards (Nov 2016 duplicate, 1651x430)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/testimonial_images.jpg",
+    "alt_or_caption": "NECA / Electrical Merchandising award of excellence logos: 2002 ACT Winner Specialist Category; 2004 ACT Winner Small Project up to $.5M"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/testimonial.jpg",
+    "alt_or_caption": "Referral letter, 31 Oct 2007, Australian Ethical Investment Ltd (Trevor Pearcey House refurbishment, Bruce ACT)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/testimonial1.jpg",
+    "alt_or_caption": "Referral letter, 31 Oct 2007, Australian Ethical Investment Ltd (Trevor Pearcey House refurbishment, Bruce ACT)"
+  },
+  {
+    "page": "/awards-referrals/ (media attachment, not displayed)",
+    "url": "https://controlandelectric.com.au/wp-content/uploads/2014/05/testimonial2.jpg",
+    "alt_or_caption": "Referral letter, 31 Oct 2007, Australian Ethical Investment Ltd (Trevor Pearcey House refurbishment, Bruce ACT)"
+  }
+]

@@ -1,0 +1,24 @@
+---
+// Wordmark: the corner rule echoes the vertical-and-underline device of the
+// existing Control & Electric logo; the node marks the point of control.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`logo ${cls}`}>
+  <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true">
+    <path d="M7 2v19h19" fill="none" stroke="currentColor" stroke-width="2.2" />
+    <circle cx="7" cy="21" r="3.6" fill="var(--signal)" />
+  </svg>
+  <span class="logo__word">Control <span class="amp">&amp;</span> Electric</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .logo__mark { width: 26px; height: 26px; flex: none; }
+  .logo__word {
+    font-variation-settings: 'wdth' 120;
+    font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; line-height: 1;
+    text-transform: uppercase;
+  }
+  .amp { font-weight: 400; opacity: .7; }
+</style>

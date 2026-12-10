@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/pages.css';
+import { company, services } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return company.offices.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const copy = {
+  canberra: {
+    title: 'Building management systems & controls in Canberra.',
+    lead: 'Our head office, engineering team and service division are based in Fyshwick, supporting buildings across the ACT and Queanbeyan since 1980.',
+    body: [
+      'Canberra is home. Our software engineering, graphics engineering, technical libraries and product support are all produced locally, and our service technicians are mobilised from Fyshwick with on-site or remote dial-in response 24/7.',
+      'We have worked across Canberra’s research precincts, Parliamentary Triangle offices, national institutions and A-grade commercial buildings, including live BMCS upgrades in occupied buildings where conditions, contents and people must be protected.',
+    ],
+  },
+  newcastle: {
+    title: 'Building automation & controls in Newcastle and the Hunter.',
+    lead: 'Our Boolaroo branch brings Siemens Solution Partner capability and the full Control & Electric package to Newcastle and the Hunter region.',
+    body: [
+      'Control & Electric is the appointed Siemens Building Technologies Solution Partner for Newcastle as well as Canberra, giving local building owners access to Siemens BMCS expertise backed by our engineering team.',
+      'From BMS upgrades and energy monitoring to switchboards and ongoing maintenance, Newcastle customers get the same integrated, single-point-of-accountability approach.',
+    ],
+  },
+}[o.slug];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Electrician', name: `Control & Electric ${o.city}`,
+  address: { '@type': 'PostalAddress', streetAddress: o.address[0], addressLocality: o.address[1], addressCountry: 'AU' },
+  telephone: o.phone, parentOrganization: { '@id': `${Astro.site}#org` },
+};
+---
+<Base title={`BMS & Building Automation ${o.city}`} description={copy.lead} image={`/media/p-${o.slug}.webp`} schema={schema}>
+  <PageHero code={`${o.city} · ${o.coords}`} title={copy.title} lead={copy.lead} image={`/media/p-${o.slug}.webp`} note="Illustrative" crumbs={[{ label: 'Locations' }, { label: o.city }]} />
+
+  <section class="section on-paper">
+    <div class="wrap split">
+      <aside class="split__aside"><div class="sticky">
+        <span class="tag">{o.role}</span>
+        <address class="addr">{o.address.map((l) => <span>{l}</span>)}{o.postal && <span class="tag" style="margin-top:8px">Postal: {o.postal}</span>}</address>
+        <a class="addr__phone" href={`tel:${o.phoneHref}`}>{o.phone}</a>
+        <a class="link-u" href={`mailto:${o.email}`}>{o.email}</a>
+      </div></aside>
+      <div class="prose">
+        {copy.body.map((p, i) => <p class:list={[{ lead: i === 0 }]} style={i === 0 ? 'color:var(--ink)' : ''}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="—" label={`Services in ${o.city}`} signal />
+      <ul class="loc-svcs">
+        {services.map((s) => (
+          <li data-reveal="fade"><a href={`/capabilities/${s.slug}/`}><span class="tag">{s.code}</span><span class="h3">{s.name}</span><Arrow /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`Talk to our ${o.city} team.`} />
+</Base>
+
+<style>
+  .addr { font-style: normal; display: grid; font-size: 1.2rem; line-height: 1.4; margin: 8px 0; }
+  .addr__phone { font-size: clamp(1.8rem, 3vw, 2.6rem); font-variation-settings: 'wdth' 115; letter-spacing: -0.02em; }
+  .loc-svcs { border-top: 1px solid var(--line); }
+  .loc-svcs a { display: grid; grid-template-columns: 90px 1fr 18px; align-items: center; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); transition: color .3s, padding .5s var(--ease-out); }
+  .loc-svcs a:hover { color: var(--signal); padding-left: 12px; }
+  .loc-svcs svg { width: 18px; }
+</style>

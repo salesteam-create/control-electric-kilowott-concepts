@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { nav, services, company } from '../data/site.js';
+const path = Astro.url.pathname;
+---
+<header class="hdr" data-header>
+  <div class="hdr__inner wrap">
+    <a href="/" class="hdr__logo" aria-label={`${company.name} home`}><Logo /></a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      {nav.map((n) => (
+        <a href={n.href} class:list={['hdr__link', { 'is-active': path.startsWith(n.href) }]}>{n.label}</a>
+      ))}
+    </nav>
+
+    <div class="hdr__meta">
+      <span class="tag hdr__clock"><span class="dot"></span>CBR <span data-clock>--:--</span></span>
+      <a href="/contact/" class="btn btn--sm" data-magnetic>Discuss a project</a>
+      <button class="hdr__burger" data-menu-btn aria-expanded="false" aria-controls="site-menu">
+        <span class="sr-only">Menu</span><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="site-menu" data-menu>
+  <div class="menu__inner wrap">
+    <div class="menu__col">
+      <p class="tag">Navigate</p>
+      <ul class="menu__big">
+        <li><span class="line-mask"><a data-menu-item href="/">Home</a></span></li>
+        {nav.map((n) => <li><span class="line-mask"><a data-menu-item href={n.href}>{n.label}</a></span></li>)}
+        <li><span class="line-mask"><a data-menu-item href="/contact/">Contact</a></span></li>
+      </ul>
+    </div>
+    <div class="menu__col">
+      <p class="tag">Capabilities</p>
+      <ul class="menu__small">
+        {services.map((s) => <li><span class="line-mask"><a data-menu-item href={`/capabilities/${s.slug}/`}><span class="tag">{s.code}</span>{s.short}</a></span></li>)}
+      </ul>
+      <div class="menu__contact">
+        {company.offices.map((o) => (
+          <div>
+            <p class="tag">{o.city}</p>
+            <a href={`tel:${o.phoneHref}`} class="link-u">{o.phone}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

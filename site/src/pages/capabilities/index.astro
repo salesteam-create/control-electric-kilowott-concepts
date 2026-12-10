@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import '../../styles/pages.css';
+import { pillars, serviceBySlug, chain } from '../../data/site.js';
+---
+<Base title="Capabilities: BMS, Energy Analytics, Switchboards & Service" description="Building automation and controls, energy monitoring and analytics, switchboard design and manufacturing, mechanical electrical installation, service and spare parts. Delivered in-house from Canberra and Newcastle.">
+  <PageHero
+    code="Capabilities"
+    title="Complete building engineering. <span class='muted'>One integrated partner.</span>"
+    lead="Six specialist divisions that work as one team, so the switchboard, the installation, the controls and the analytics are designed to fit together from the start."
+    seq="v-systems"
+    image="/media/k-systems-exploded.webp"
+    crumbs={[{ label: 'Capabilities' }]}
+  />
+
+  {pillars.map((p, i) => (
+    <section class:list={['section', { 'on-ink-2': i === 1 }]}>
+      <div class="wrap">
+        <SecHead index={p.index} label={p.title} signal />
+        <div class="pillar-head">
+          <h2 class="mega display" data-split>{p.title}.</h2>
+          <p class="lead">{p.line}</p>
+        </div>
+        <div class="svc-grid" style={`--n:${p.services.length}`}>
+          {p.services.map((slug) => {
+            const s = serviceBySlug[slug];
+            return (
+              <a href={`/capabilities/${s.slug}/`} class="svc" data-reveal="fade">
+                <div class="svc__media media"><img src={s.poster.replace('.webp', '-sm.webp')} alt="" loading="lazy" /></div>
+                <div class="svc__body">
+                  <span class="tag tag--signal">{s.code}</span>
+                  <h3 class="h3">{s.name}</h3>
+                  <p>{s.summary}</p>
+                  <span class="arrow-link">Explore <Arrow /></span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section hairline">
+    <div class="wrap">
+      <SecHead index="—" label="How the package fits together" />
+      <ol class="steps">
+        {chain.map((c) => (
+          <li class="steps__item" data-reveal="fade">
+            <span class="steps__n">{c.n}</span>
+            <h3 class="h3">{c.title}</h3>
+            <p>{c.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .pillar-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; margin-bottom: clamp(40px, 6vw, 80px); }
+  .pillar-head .lead { max-width: 36ch; margin: 0; }
+  @media (max-width: 800px) { .pillar-head { grid-template-columns: 1fr; } }
+</style>

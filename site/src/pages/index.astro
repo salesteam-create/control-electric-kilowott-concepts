@@ -1,0 +1,393 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/SecHead.astro';
+import Arrow from '../components/Arrow.astro';
+import Explorer from '../components/Explorer.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EnergyChart from '../components/EnergyChart.astro';
+import '../styles/home.css';
+import { company, stats, chain, pillars, services, serviceBySlug, projects, industries } from '../data/site.js';
+
+const callouts = [
+  { x: 34, y: 12, t: 'Rooftop plant', d: 'Chillers & cooling towers', side: 'l' },
+  { x: 60, y: 23, t: 'Air distribution', d: 'Ductwork, VAVs, dampers', side: 'r' },
+  { x: 24.5, y: 45, t: 'Hydronic risers', d: 'Chilled & heating water', side: 'l' },
+  { x: 47.9, y: 28.5, t: 'Field controllers', d: 'Sensors on every floor', side: 'l' },
+  { x: 69, y: 82, t: 'Switchboards', d: 'Mechanical services power', side: 'r' },
+  { x: 51, y: 82, t: 'Control room', d: 'BMCS head end & analytics', side: 'l' },
+];
+const featured = projects.filter((p) => p.img).slice(0, 7);
+---
+<Base
+  title="Building Automation, BMS & Energy Analytics | Canberra & Newcastle"
+  description="Control & Electric engineers, installs and maintains building management systems, mechanical services switchboards and energy analytics for commercial and institutional buildings in Canberra and Newcastle. Since 1980."
+>
+  <!-- ============================================================ HERO -->
+  <section class="hero" data-seq-track aria-label="Introduction">
+    <div class="hero__stage">
+      <div class="hero__seq" data-seq="/seq/v-hero" data-frames="121">
+        <canvas aria-hidden="true"></canvas>
+        <img class="hero__poster" src="/media/hero-building.webp" alt="" fetchpriority="high" />
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__callouts" aria-hidden="true">
+        {callouts.map((c) => (
+          <div class={`co co--${c.side}`} style={`--x:${c.x}%;--y:${c.y}%`}>
+            <i class="co__pt"></i>
+            <span class="co__line"></span>
+            <span class="co__label"><b>{c.t}</b><span>{c.d}</span></span>
+          </div>
+        ))}
+      </div>
+
+      <div class="hero__ui wrap">
+        <div class="hero__top">
+          <span class="tag"><span class="dot"></span>Building systems · Live</span>
+          <span class="tag hero__coords">35.28° S · 149.13° E</span>
+        </div>
+
+        <div class="hero__a" data-hero-a>
+          <p class="tag tag--signal">Est. {company.founded} · Canberra &amp; Newcastle</p>
+          <h1 class="display mega hero__title" data-split data-split-now>
+            Intelligent building systems. <span class="muted-ink">Engineered for performance.</span>
+          </h1>
+          <div class="hero__row">
+            <p class="lead hero__lead">Building automation, switchboards, installation, energy analytics and service. One specialist team, from the plant room to the control room.</p>
+            <div class="hero__ctas">
+              <a href="/contact/" class="btn" data-magnetic>Discuss your project <Arrow /></a>
+              <a href="/capabilities/" class="btn btn--ghost">Our capabilities <Arrow /></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__b" data-hero-b aria-hidden="true">
+          <p class="h2">Behind every facade,<br />a system.</p>
+        </div>
+
+        <div class="hero__c" data-hero-c>
+          <p class="tag tag--signal">Engineer · Integrate · Monitor · Maintain</p>
+          <p class="h2">We build, connect and look after all of it.</p>
+        </div>
+
+        <div class="hero__progress" aria-hidden="true">
+          <span class="tag">Scroll</span>
+          <span class="hero__bar"><i data-hero-bar></i></span>
+          <span class="tag"><span data-hero-pct>00</span></span>
+        </div>
+      </div>
+      <span class="ai-note">Illustrative render</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ INTRO -->
+  <section class="section on-paper intro">
+    <div class="wrap">
+      <SecHead index="01" label="Since 1980" />
+      <p class="intro__statement h2" data-scrub-words>
+        For more than four decades we have engineered the systems that keep Canberra’s and Newcastle’s buildings comfortable, efficient and reliable. Design, switchboards, installation, controls, analytics, commissioning and service, all under one roof.
+      </p>
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat" data-reveal="fade">
+            <dt class="stat__num"><span data-count={s.value}>{s.value}</span>{s.suffix}</dt>
+            <dd class="stat__label">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ CHAIN (horizontal) -->
+  <section class="chain" data-chain aria-labelledby="chain-title">
+    <div class="chain__pin">
+      <div class="chain__head wrap">
+        <SecHead index="02" label="One partner" signal />
+        <div class="chain__titlebar">
+          <h2 id="chain-title" class="h2" data-split>The complete package.<br /><span class="muted">Coordinated in-house.</span></h2>
+          <p class="muted chain__intro">Most projects need five contractors to deliver what we do as one team. Fewer interfaces, fewer defects and one point of accountability, from design to decades of service.</p>
+        </div>
+      </div>
+      <div class="chain__track" data-chain-track>
+        {chain.map((c) => (
+          <article class="step">
+            <div class="step__media media media--frame">
+              <img src={c.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" />
+              <span class="ticks"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="step__body">
+              <span class="tag tag--signal">{c.n} / 07</span>
+              <h3 class="h3">{c.title}</h3>
+              <p class="muted">{c.body}</p>
+            </div>
+          </article>
+        ))}
+        <article class="step step--end">
+          <p class="h3">Everything coordinated under one roof means problems are solved before they reach site.</p>
+          <a href="/about/" class="arrow-link">How we work <Arrow /></a>
+        </article>
+      </div>
+      <div class="chain__progress wrap" aria-hidden="true">
+        {chain.map((c) => <span class="tag">{c.n}</span>)}
+        <span class="chain__bar"><i data-chain-bar></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ EXPLORER (three.js) -->
+  <Explorer />
+
+  <!-- ============================================================ PILLARS -->
+  <section class="section pillars" aria-labelledby="pillars-title">
+    <div class="wrap">
+      <SecHead index="04" label="Capabilities" />
+      <h2 id="pillars-title" class="h1 pillars__title" data-split>Control. Optimise.<br />Maintain.</h2>
+    </div>
+    <div class="pillars__stack wrap">
+      {pillars.map((p, i) => (
+        <article class="pillar" style={`--i:${i}`}>
+          <div class="pillar__card">
+            <div class="pillar__media media">
+              {p.seq
+                ? <video src={`/media/loop/${p.seq}.mp4`} poster={p.poster.replace('.webp', '-sm.webp')} muted playsinline loop preload="none" data-autoplay></video>
+                : <img src={p.poster} alt="" loading="lazy" />}
+              <span class="ai-note">Illustrative</span>
+            </div>
+            <div class="pillar__body">
+              <div class="pillar__top">
+                <span class="tag">{p.index}</span>
+                <h3 class="h1">{p.title}</h3>
+              </div>
+              <p class="lead">{p.line}</p>
+              <ul class="pillar__links">
+                {p.services.map((slug) => {
+                  const s = serviceBySlug[slug];
+                  return <li><a href={`/capabilities/${s.slug}/`}><span class="tag">{s.code}</span><span>{s.name}</span><Arrow /></a></li>;
+                })}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================ PROOF: CSIRO -->
+  <section class="section on-paper proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <SecHead index="05" label="Analytics in practice" />
+      <div class="proof__grid">
+        <div class="proof__copy">
+          <p class="tag">Case study · CSIRO Black Mountain</p>
+          <h2 id="proof-title" class="h2" data-split>Fault detection that paid for itself in the energy bill.</h2>
+          <p class="prose">At CSIRO’s High Resolution Plant Phenomics Centre, a 24-hour research facility with 15 greenhouses and more than 100 refrigerated cabinets, we connected the Siemens BAS to SkySpark and ran a custom fault-detection rule set for 12 months. Simultaneous heating and cooling, cycling valves and unstable dehumidification were found and fixed.</p>
+          <div class="proof__stat">
+            <span class="proof__num"><span data-count="20" data-from="0">20</span>%</span>
+            <span class="muted">average reduction in monthly energy consumption</span>
+          </div>
+          <a href="/projects/csiro-plant-phenomics-centre/" class="btn">Read the case study <Arrow /></a>
+        </div>
+        <div class="proof__chart">
+          <EnergyChart />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PROJECTS -->
+  <section class="section projects-home" aria-labelledby="projects-title">
+    <div class="wrap">
+      <SecHead index="06" label="Selected projects" />
+      <div class="projects-home__head">
+        <h2 id="projects-title" class="h1" data-split>Trusted where<br />performance matters.</h2>
+        <a href="/projects/" class="arrow-link">All projects <Arrow /></a>
+      </div>
+      <ul class="plist" data-plist>
+        {featured.map((p, i) => (
+          <li class="plist__item" data-reveal="fade">
+            <a href={p.caseStudy ? `/projects/${p.slug}/` : '/projects/'} data-img={p.imgSm}>
+              <span class="tag">{String(i + 1).padStart(2, '0')}</span>
+              <span class="plist__name">{p.name}</span>
+              <span class="plist__loc muted">{p.location}</span>
+              <span class="tag plist__sector">{p.sector}</span>
+              <img class="plist__thumb" src={p.imgSm} alt="" loading="lazy" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="plist__float" data-plist-float aria-hidden="true"><img alt="" /></div>
+  </section>
+
+  <!-- ============================================================ INDUSTRIES -->
+  <section class="section on-ink-2 inds" aria-labelledby="inds-title">
+    <div class="wrap inds__grid">
+      <div class="inds__sticky">
+        <div class="inds__frame media">
+          {industries.map((ind, i) => <img src={ind.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" class:list={[{ 'is-on': i === 0 }]} data-ind-img={i} />)}
+          <span class="ticks"><i></i><i></i><i></i><i></i></span>
+          <span class="ai-note">Illustrative</span>
+        </div>
+      </div>
+      <div class="inds__list">
+        <SecHead index="07" label="Industries" />
+        <h2 id="inds-title" class="h2" data-split>Engineered for environments that can’t afford to fail.</h2>
+        <ul>
+          {industries.map((ind, i) => (
+            <li class="ind" data-ind={i}>
+              <a href={`/industries/${ind.slug}/`}>
+                <span class="tag">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ind__name h3">{ind.name}</span>
+                <span class="ind__line muted">{ind.line}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PARTNER + LOCATIONS -->
+  <section class="section locs" aria-labelledby="locs-title">
+    <div class="wrap">
+      <SecHead index="08" label="Local engineering" />
+      <div class="locs__intro">
+        <h2 id="locs-title" class="h2" data-split>Two branches. Local engineers who know your building.</h2>
+        <div class="partner" data-reveal="fade">
+          <p class="tag tag--signal"><span class="dot"></span>Siemens Building Technologies</p>
+          <p>Appointed Solution Partner for Canberra and Newcastle, installing Siemens BMCS since {company.siemensSince}, with full access to Siemens engineering back-up, product support and training.</p>
+        </div>
+      </div>
+      <div class="locs__grid">
+        {company.offices.map((o) => (
+          <a class="loc" href={`/locations/${o.slug}/`}>
+            <div class="loc__media media">
+              <img src={`/media/p-${o.slug}.webp`} alt={`${o.city} at dusk`} loading="lazy" data-parallax="14" />
+            </div>
+            <div class="loc__body">
+              <p class="tag">{o.coords}</p>
+              <h3 class="h1">{o.city}</h3>
+              <p class="muted">{o.role}. {o.address.join(', ')}</p>
+              <span class="arrow-link">{o.region} <Arrow /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  import { initSequences } from '../scripts/sequence.js';
+  import { gsap, ScrollTrigger, reduced, isTouch } from '../scripts/core.js';
+
+  initSequences();
+
+  /* ---- hero text phases ---- */
+  const hero = document.querySelector('.hero');
+  if (hero && !reduced) {
+    const a = hero.querySelector('[data-hero-a]');
+    const b = hero.querySelector('[data-hero-b]');
+    const c = hero.querySelector('[data-hero-c]');
+    const shade = hero.querySelector('.hero__shade');
+    const cos = hero.querySelectorAll('.co');
+    const bar = hero.querySelector('[data-hero-bar]');
+    const pct = hero.querySelector('[data-hero-pct]');
+    const poster = hero.querySelector('.hero__poster');
+    gsap.set([b, c], { autoAlpha: 0 });
+    gsap.set(cos, { autoAlpha: 0 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6,
+        onUpdate: (s) => {
+          bar.style.transform = `scaleX(${s.progress})`;
+          pct.textContent = String(Math.round(s.progress * 100)).padStart(2, '0');
+        },
+      },
+    });
+    tl.to(a, { autoAlpha: 0, y: -60, duration: 0.18 }, 0.04)
+      .to(shade, { opacity: 0.25, duration: 0.2 }, 0.04)
+      .fromTo(b, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.26)
+      .to(b, { autoAlpha: 0, y: -40, duration: 0.1 }, 0.5)
+      .to(cos, { autoAlpha: 1, duration: 0.06, stagger: 0.03 }, 0.72)
+      .fromTo(c, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.86)
+      .to(shade, { opacity: 0.55, duration: 0.1 }, 0.86)
+      .to({}, { duration: 0.06 });
+    // poster hides once canvas has drawn
+    const seqWrap = hero.querySelector('[data-seq]');
+    const hidePoster = () => gsap.to(poster, { autoAlpha: 0, duration: 0.6 });
+    if (seqWrap.classList.contains('is-ready')) hidePoster();
+    else new MutationObserver((m, o) => { if (seqWrap.classList.contains('is-ready')) { hidePoster(); o.disconnect(); } }).observe(seqWrap, { attributes: true });
+  }
+
+  /* ---- horizontal chain ---- */
+  const chainSec = document.querySelector('[data-chain]');
+  if (chainSec) {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+      const track = chainSec.querySelector('[data-chain-track]');
+      const bar = chainSec.querySelector('[data-chain-bar]');
+      const dist = () => track.scrollWidth - window.innerWidth;
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: chainSec, start: 'top top', end: () => `+=${dist()}`, pin: chainSec.querySelector('.chain__pin'),
+          scrub: 0.8, invalidateOnRefresh: true,
+          onUpdate: (s) => (bar.style.transform = `scaleX(${s.progress})`),
+        },
+      });
+      track.querySelectorAll('.step__media img').forEach((img) => {
+        gsap.fromTo(img, { xPercent: -8, scale: 1.18 }, {
+          xPercent: 8, scale: 1.18, ease: 'none',
+          scrollTrigger: { trigger: img.closest('.step'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
+        });
+      });
+    });
+  }
+
+  /* ---- pillar stacking ---- */
+  if (!reduced) {
+    const cards = gsap.utils.toArray('.pillar');
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return;
+      gsap.to(card.querySelector('.pillar__card'), {
+        scale: 0.92, opacity: 0.35, ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
+      });
+    });
+  }
+  // play loops only when visible
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.15 });
+  document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
+
+  /* ---- project list hover image ---- */
+  const float = document.querySelector('[data-plist-float]');
+  if (float && !isTouch) {
+    const img = float.querySelector('img');
+    const xTo = gsap.quickTo(float, 'x', { duration: 0.6, ease: 'power3' });
+    const yTo = gsap.quickTo(float, 'y', { duration: 0.6, ease: 'power3' });
+    document.querySelectorAll('[data-plist] a').forEach((a) => {
+      a.addEventListener('mouseenter', () => { img.src = a.dataset.img; gsap.to(float, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out' }); });
+      a.addEventListener('mouseleave', () => gsap.to(float, { autoAlpha: 0, scale: 0.9, duration: 0.4 }));
+    });
+    window.addEventListener('mousemove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+  }
+
+  /* ---- industries swap ---- */
+  const indImgs = document.querySelectorAll('[data-ind-img]');
+  document.querySelectorAll('[data-ind]').forEach((li) => {
+    const set = () => {
+      indImgs.forEach((im) => im.classList.toggle('is-on', im.dataset.indImg === li.dataset.ind));
+      document.querySelectorAll('[data-ind]').forEach((o) => o.classList.toggle('is-active', o === li));
+    };
+    ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: (s) => s.isActive && set() });
+    li.addEventListener('mouseenter', set);
+  });
+</script>

@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import '../styles/chrome.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { company } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema?: object | object[];
+  bodyClass?: string;
+}
+const { title, description, image = '/media/k-hero-cutaway.webp', schema, bodyClass = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(company.name) ? title : `${title} | ${company.name}`;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  '@id': `${Astro.site}#org`,
+  name: company.legal,
+  url: Astro.site?.href,
+  foundingDate: String(company.founded),
+  logo: new URL('/favicon.svg', Astro.site).href,
+  areaServed: ['Canberra', 'Australian Capital Territory', 'Queanbeyan', 'Newcastle', 'Hunter Region'],
+  knowsAbout: ['Building Management Systems', 'Building automation', 'HVAC controls', 'Energy monitoring', 'Fault detection and diagnostics', 'Mechanical services switchboards'],
+  location: company.offices.map((o) => ({
+    '@type': 'Place',
+    name: `${company.name} ${o.city}`,
+    address: { '@type': 'PostalAddress', streetAddress: o.address[0], addressLocality: o.address[1], addressCountry: 'AU' },
+    telephone: o.phone,
+  })),
+};
+const schemas = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#090c10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.legal} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="curtain" data-curtain aria-hidden="true"></div>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { boot } from '../scripts/core.js';
+      boot();
+    </script>
+  </body>
+</html>

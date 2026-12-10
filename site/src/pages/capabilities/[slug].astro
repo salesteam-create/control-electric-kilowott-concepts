@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import EnergyChart from '../../components/EnergyChart.astro';
+import '../../styles/pages.css';
+import { services, projects, industries } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const others = services.filter((o) => o.slug !== s.slug).slice(0, 3);
+const relatedProjects = projects.filter((p) => p.services?.includes(s.slug));
+const faqSchema = s.faqs.length ? {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+} : null;
+const svcSchema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.summary,
+  provider: { '@id': `${Astro.site}#org` }, areaServed: ['Canberra', 'ACT', 'Queanbeyan', 'Newcastle', 'Hunter Region'],
+};
+const extraImg = {
+  'building-automation-controls': '/media/k-controller.webp',
+  'energy-monitoring-analytics': '/media/p-control-room.webp',
+  'switchboard-design-manufacturing': '/media/p-workshop.webp',
+  'mechanical-electrical-installation': '/media/real/install-crew.webp',
+  'service-maintenance-support': '/media/p-commissioning.webp',
+  'spare-parts-counter-sales': '/media/plant-panel.webp',
+}[s.slug];
+const extraIsReal = s.slug === 'mechanical-electrical-installation';
+---
+<Base title={`${s.name} | Canberra & Newcastle`} description={s.summary} image={s.poster} schema={faqSchema ? [svcSchema, faqSchema] : svcSchema}>
+  <PageHero
+    code={`${s.code} · ${s.pillar}`}
+    title={s.headline}
+    lead={s.summary}
+    seq={s.seq}
+    image={s.poster}
+    crumbs={[{ label: 'Capabilities', href: '/capabilities/' }, { label: s.short }]}
+  >
+    <div class="phero__ctas" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href={`/contact/?type=${s.pillar === 'maintain' ? 'service' : s.pillar === 'optimise' ? 'energy' : 'project'}`} data-magnetic>Talk to an engineer <Arrow /></a>
+    </div>
+  </PageHero>
+
+  <!-- problem -->
+  <section class="section on-paper">
+    <div class="wrap split">
+      <aside class="split__aside"><div class="sticky"><span class="tag">01 · The problem</span></div></aside>
+      <div>
+        <p class="problem" data-scrub-words>{s.problem}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- approach -->
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="02" label="How we deliver" signal />
+      <div class="split">
+        <aside class="split__aside">
+          <div class="sticky">
+            <h2 class="h2" data-split>{s.name}</h2>
+          </div>
+        </aside>
+        <ol class="steps">
+          {s.approach.map((a, i) => (
+            <li class="steps__item" data-reveal="fade">
+              <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h3">{a.t}</h3>
+              <p>{a.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- image band -->
+  <div class="band" aria-hidden="true">
+    <img src={extraImg} alt="" loading="lazy" data-parallax="16" />
+    <div class="band__cap"><span class="tag">{s.code}</span>{!extraIsReal && <span class="tag">Illustrative</span>}</div>
+  </div>
+
+  <!-- capabilities -->
+  <section class="section">
+    <div class="wrap">
+      <SecHead index="03" label="Capabilities" />
+      <div class="split">
+        <aside class="split__aside"><div class="sticky"><p class="proofline">{s.proof}</p></div></aside>
+        <ul class="caps">
+          {s.capabilities.map((c) => <li data-reveal="fade">{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {s.slug === 'energy-monitoring-analytics' && (
+    <section class="section on-paper">
+      <div class="wrap split">
+        <aside class="split__aside"><div class="sticky">
+          <span class="tag">04 · Proof</span>
+          <h2 class="h2" data-split>20% lower monthly energy use at CSIRO.</h2>
+          <a href="/projects/csiro-plant-phenomics-centre/" class="arrow-link">Read the case study <Arrow /></a>
+        </div></aside>
+        <div>
+          <EnergyChart />
+          <figure style="margin:48px 0 0">
+            <img src="/media/real/skyspark-sparks.webp" alt="SkySpark analytic rules and identified sparks, from a Control & Electric deployment" loading="lazy" style="width:100%;border:1px solid var(--line-ink)" />
+            <figcaption class="tag" style="margin-top:12px">SkySpark: analytic rules and identified “sparks”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {relatedProjects.length > 0 && s.slug !== 'energy-monitoring-analytics' && (
+    <section class="section section--tight hairline">
+      <div class="wrap">
+        <SecHead index="04" label="Related project" />
+        {relatedProjects.map((p) => (
+          <a href={`/projects/${p.slug}/`} class="related-one">
+            <span class="h2">{p.name}</span>
+            <span class="arrow-link">Case study <Arrow /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {s.faqs.length > 0 && (
+    <section class="section">
+      <div class="wrap split">
+        <aside class="split__aside"><div class="sticky"><span class="tag">Questions</span><h2 class="h2" data-split>Common questions</h2></div></aside>
+        <div class="faq">
+          {s.faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight hairline">
+    <div class="wrap">
+      <SecHead index="—" label="More capabilities" />
+      <div class="related">
+        {others.map((o) => (
+          <a href={`/capabilities/${o.slug}/`} data-reveal="fade">
+            <div class="media"><img src={o.poster.replace('.webp', '-sm.webp')} alt="" loading="lazy" /></div>
+            <span class="tag">{o.code}</span>
+            <span class="h3">{o.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .related-one { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; border-block: 1px solid var(--line); }
+  .related-one:hover .h2 { color: var(--signal); }
+</style>

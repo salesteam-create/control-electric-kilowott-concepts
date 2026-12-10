@@ -1,0 +1,87 @@
+---
+// Immersive page hero. With `seq`, the hero is a scroll-scrubbed 3D render;
+// otherwise a full-bleed image that scales and dims as you scroll away.
+interface Crumb { label: string; href?: string }
+interface Props {
+  code?: string;
+  title: string;
+  lead?: string;
+  seq?: string | null;
+  image?: string;
+  crumbs?: Crumb[];
+  note?: string;
+  short?: boolean;
+}
+const { code, title, lead, seq = null, image, crumbs = [], note = 'Illustrative render', short = false } = Astro.props;
+---
+<section class:list={['phero', { 'phero--seq': !!seq, 'phero--short': short }]} data-phero {...(seq ? { 'data-seq-track': '' } : {})}>
+  <div class="phero__stage">
+    {seq ? (
+      <div class="phero__media" data-seq={`/seq/${seq}`} data-frames="121">
+        <canvas aria-hidden="true"></canvas>
+        {image && <img class="phero__poster" src={image} alt="" fetchpriority="high" />}
+      </div>
+    ) : image ? (
+      <div class="phero__media"><img src={image} alt="" fetchpriority="high" data-phero-img /></div>
+    ) : null}
+    <div class="phero__shade" aria-hidden="true"></div>
+    <div class="phero__ui wrap" data-phero-ui>
+      {crumbs.length > 0 && (
+        <nav class="crumbs tag" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {crumbs.map((c) => (<><span>/</span>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>))}
+        </nav>
+      )}
+      <div class="phero__copy">
+        {code && <p class="tag tag--signal"><span class="dot"></span>{code}</p>}
+        <h1 class="h1 phero__title" data-split data-split-now set:html={title} />
+        {lead && <p class="lead phero__lead">{lead}</p>}
+        <slot />
+      </div>
+    </div>
+    {image && note && <span class="ai-note">{note}</span>}
+  </div>
+</section>
+
+<style is:global>
+  .phero { position: relative; background: var(--ink); }
+  .phero--seq { height: 280vh; }
+  .phero__stage { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+  .phero--short .phero__stage { height: 78vh; min-height: 560px; }
+  .phero--seq .phero__stage { position: sticky; top: 0; }
+  .phero__media, .phero__media canvas, .phero__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .phero__media img { object-fit: cover; }
+  .phero__shade { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(9,12,16,.7) 0%, rgba(9,12,16,.1) 30%, rgba(9,12,16,.25) 55%, rgba(9,12,16,.94) 100%), linear-gradient(90deg, rgba(9,12,16,.55), rgba(9,12,16,0) 60%); }
+  .phero__ui { position: relative; height: 100%; display: flex; flex-direction: column; padding-top: calc(var(--header-h) + 22px); padding-bottom: clamp(36px, 6vh, 72px); }
+  .crumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .crumbs a:hover { color: var(--stone); }
+  .phero__copy { margin-top: auto; display: grid; gap: 22px; max-width: 1100px; }
+  .phero__title { max-width: 16ch; }
+  .phero__lead { max-width: 52ch; margin: 0; color: var(--stone-2); }
+  .phero .ai-note { right: var(--gutter); }
+</style>
+
+<script>
+  import { gsap, reduced } from '../scripts/core.js';
+  import { initSequences } from '../scripts/sequence.js';
+  const hero = document.querySelector('[data-phero]') as HTMLElement | null;
+  if (hero) {
+    if (hero.querySelector('[data-seq]')) {
+      initSequences();
+      const wrap = hero.querySelector('[data-seq]')!;
+      const poster = hero.querySelector('.phero__poster');
+      const hide = () => poster && gsap.to(poster, { autoAlpha: 0, duration: 0.6 });
+      new MutationObserver((_, o) => { if (wrap.classList.contains('is-ready')) { hide(); o.disconnect(); } }).observe(wrap, { attributes: true });
+      if (!reduced) gsap.to(hero.querySelector('[data-phero-ui]'), {
+        autoAlpha: 0.0, y: -40, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true },
+      });
+    } else if (!reduced) {
+      const img = hero.querySelector('[data-phero-img]');
+      if (img) gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+      if (img) gsap.to(img, { yPercent: 18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(hero.querySelector('[data-phero-ui]'), { y: -80, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    }
+  }
+</script>

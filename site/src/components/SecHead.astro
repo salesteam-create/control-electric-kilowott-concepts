@@ -1,0 +1,9 @@
+---
+interface Props { index: string; label: string; signal?: boolean }
+const { index, label, signal = false } = Astro.props;
+---
+<div class="sec-head">
+  <span class:list={['tag', { 'tag--signal': signal }]}>{index}</span>
+  <span class="rule" data-reveal="rule"></span>
+  <span class="tag">{label}</span>
+</div>
