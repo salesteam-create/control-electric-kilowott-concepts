@@ -1,0 +1,1 @@
+import{t as e}from"./core.CGj3ZgOF.js";e();
