@@ -88,14 +88,7 @@ html:not(.js) .curtain { display: none; }
 .ftr__office { grid-column: span 4; display: grid; gap: 12px; align-content: start; }
 .ftr__office address { font-style: normal; display: grid; color: var(--stone-2); }
 .ftr__phone { font-size: 1.4rem; font-variation-settings: 'wdth' 112; justify-self: start; }
-.ftr__word {
-  font-size: clamp(3rem, 13.2vw, 15rem); font-variation-settings: 'wdth' 125; font-weight: 600;
-  letter-spacing: -0.05em; line-height: .8; white-space: nowrap; text-transform: uppercase;
-  margin: clamp(56px, 8vw, 120px) 0 0 -0.04em;
-  background: linear-gradient(180deg, rgba(233,228,217,.16), rgba(233,228,217,0) 92%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 22px 0 28px; border-top: 1px solid var(--line); }
+.ftr__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(48px, 6vw, 88px); padding: 22px 0 28px; border-top: 1px solid var(--line); }
 @media (max-width: 1000px) {
   .ftr__brand { grid-column: 1 / -1; }
   .ftr__col, .ftr__col:nth-of-type(2) { grid-column: span 4; }

@@ -35,7 +35,6 @@ body.t-light {
 
 /* footer */
 .t-light .ftr { background: #fff; }
-.t-light .ftr__word { background: linear-gradient(180deg, rgba(18, 21, 25, 0.1), rgba(18, 21, 25, 0) 92%); -webkit-background-clip: text; background-clip: text; }
 .t-light .menu { background: #f4f3f0; }
 .t-light .menu-open .hdr { color: var(--stone); }
 
@@ -48,9 +47,16 @@ body.t-light {
 
 /* landing sections */
 .t-light .projects-home { background: var(--ink); }
-.t-light .pillar__card { background: #fff; box-shadow: 0 1px 0 var(--line), 0 30px 60px -40px rgba(18,21,25,.25); }
-.t-light .pillar__links a:hover, .t-light .plist a:hover { color: var(--stone); }
+.t-light .plist a:hover { color: var(--stone); }
 .t-light .plist a:hover { background: #fff; }
-.t-light .proof__num { color: var(--stone); }
 .t-light .media { background: var(--ink-3); }
-.t-light .inds__frame img { filter: saturate(.85); }
+
+/* body font for labels, buttons and links (no typewriter mono on the landing page) */
+body.t-light { --f-mono: var(--f-sans); }
+.t-light .tag { font-size: .875rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.t-light .sec-head .tag { font-size: .8125rem; }
+.t-light .btn { font-size: .9rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.t-light .arrow-link { font-size: .9rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.t-light .ai-note { font-size: 10px; letter-spacing: .02em; text-transform: none; }
+.t-light .echart__legend { letter-spacing: 0; text-transform: none; font-size: .8rem; }
+.t-light .cs__card .echart__legend { font-size: .75rem; }

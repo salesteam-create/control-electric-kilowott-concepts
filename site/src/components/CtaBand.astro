@@ -1,10 +1,11 @@
 ---
 import Arrow from './Arrow.astro';
-interface Props { title?: string; lead?: string; image?: string }
+interface Props { title?: string; lead?: string; image?: string; variant?: 'band' | 'simple' }
 const {
   title = 'Let’s make your building work smarter.',
   lead = 'Tell us about your building, project or system. An engineer, not a call centre, will come back to you.',
   image,
+  variant = 'band',
 } = Astro.props;
 const paths = [
   { t: 'Discuss a new project', d: 'Design, switchboards, installation and controls', q: 'project' },
@@ -13,6 +14,31 @@ const paths = [
   { t: 'Request service or support', d: 'Maintenance and 24/7 call-out', q: 'support' },
 ];
 ---
+{variant === 'simple' ? (
+<section class="section cta2" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta2__panel" data-reveal="fade">
+      <div class="cta2__main">
+        <p class="tag">Start a conversation</p>
+        <h2 id="cta-title" class="h2 cta2__title">{title}</h2>
+        <p class="cta2__lead">{lead}</p>
+        <a href="/contact/" class="btn">Discuss your project <Arrow /></a>
+      </div>
+      <ul class="cta2__paths">
+        {paths.map((p) => (
+          <li>
+            <a href={`/contact/?type=${p.q}`}>
+              <span class="cta2__pt">{p.t}</span>
+              <span class="cta2__pd">{p.d}</span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+) : (
 <section class="cta" aria-labelledby="cta-title">
   <div class="cta__bg media" aria-hidden="true">
     {image
@@ -36,6 +62,7 @@ const paths = [
     </ul>
   </div>
 </section>
+)}
 
 <style is:global>
   .cta { position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; padding: 25vh 0 clamp(48px, 6vw, 96px); }
@@ -59,6 +86,27 @@ const paths = [
   .cta__paths .muted { font-size: .9rem; }
   @media (max-width: 900px) { .cta__paths { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cta__paths { grid-template-columns: 1fr; } .cta__paths a { min-height: 0; } }
+
+  /* simple variant: one calm panel */
+  .cta2__panel {
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 96px);
+    padding: clamp(32px, 4.5vw, 72px); background: #fff; border-radius: 6px;
+    box-shadow: 0 1px 0 var(--line), 0 40px 80px -60px rgba(18, 21, 25, .35);
+  }
+  .cta2__main { display: grid; gap: 22px; align-content: start; justify-items: start; }
+  .cta2__title { max-width: 13ch; }
+  .cta2__lead { max-width: 40ch; margin: 0 0 8px; color: var(--stone-2); }
+  .cta2__paths { align-self: center; border-top: 1px solid var(--line); }
+  .cta2__paths a {
+    display: grid; grid-template-columns: 1fr 18px; align-items: center; gap: 4px 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--line); transition: padding .5s var(--ease-out);
+  }
+  .cta2__paths a svg { width: 18px; grid-column: 2; grid-row: 1 / span 2; transition: transform .5s var(--ease-out); }
+  .cta2__pt { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; }
+  .cta2__pd { font-size: .9rem; color: var(--stone-2); }
+  .cta2__paths a:hover { padding-left: 8px; }
+  .cta2__paths a:hover svg { transform: translateX(4px); }
+  @media (max-width: 900px) { .cta2__panel { grid-template-columns: 1fr; } }
 </style>
 
 <script>

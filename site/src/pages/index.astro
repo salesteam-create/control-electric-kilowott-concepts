@@ -38,57 +38,75 @@ const pillarImg = { control: '/media/walk/k5', optimise: '/media/walk/k6', maint
     </div>
   </section>
 
-  <!-- ============================================================ PILLARS -->
-  <section class="section pillars" aria-labelledby="pillars-title">
+  <!-- ============================================================ CAPABILITIES -->
+  <section class="section caps" aria-labelledby="caps-title">
     <div class="wrap">
       <SecHead index="02" label="Capabilities" />
-      <h2 id="pillars-title" class="h1 pillars__title" data-split>Control. Optimise.<br />Maintain.</h2>
-    </div>
-    <div class="pillars__stack wrap">
-      {pillars.map((p, i) => (
-        <article class="pillar" style={`--i:${i}`}>
-          <div class="pillar__card">
-            <div class="pillar__media media">
-              <img src={`${pillarImg[p.key]}-sm.webp`} srcset={`${pillarImg[p.key]}-sm.webp 1000w, ${pillarImg[p.key]}.webp 2200w`} sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" />
+      <div class="caps__head">
+        <h2 id="caps-title" class="h1" data-split>Control. Optimise.<br />Maintain.</h2>
+        <a href="/capabilities/" class="arrow-link">All capabilities <Arrow /></a>
+      </div>
+      <div class="caps__grid">
+        {pillars.map((p) => (
+          <article class="cap" data-reveal="fade">
+            <div class="cap__media media">
+              <img src={`${pillarImg[p.key]}-sm.webp`} alt="" loading="lazy" />
               <span class="ai-note">Illustrative</span>
             </div>
-            <div class="pillar__body">
-              <div class="pillar__top">
-                <span class="tag">{p.index}</span>
-                <h3 class="h1">{p.title}</h3>
-              </div>
-              <p class="lead">{p.line}</p>
-              <ul class="pillar__links">
+            <div class="cap__body">
+              <h3 class="cap__title">{p.title}</h3>
+              <p class="cap__line">{p.line}</p>
+              <ul class="cap__links">
                 {p.services.map((slug) => {
                   const s = serviceBySlug[slug];
-                  return <li><a href={`/capabilities/${s.slug}/`}><span class="tag">{s.code}</span><span>{s.name}</span><Arrow /></a></li>;
+                  return <li><a href={`/capabilities/${s.slug}/`}><span>{s.name}</span><Arrow /></a></li>;
                 })}
               </ul>
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <!-- ============================================================ PROOF: CSIRO -->
-  <section class="section on-paper proof" aria-labelledby="proof-title">
+  <!-- ============================================================ CASE STUDY: CSIRO -->
+  <section class="section on-paper cs" aria-labelledby="cs-title">
     <div class="wrap">
       <SecHead index="03" label="Analytics in practice" />
-      <div class="proof__grid">
-        <div class="proof__copy">
+      <div class="cs__head">
+        <div>
           <p class="tag">Case study · CSIRO Black Mountain</p>
-          <h2 id="proof-title" class="h2" data-split>Fault detection that paid for itself in the energy bill.</h2>
-          <p class="prose">At CSIRO’s High Resolution Plant Phenomics Centre, a 24-hour research facility with 15 greenhouses and more than 100 refrigerated cabinets, we connected the Siemens BAS to SkySpark and ran a custom fault-detection rule set for 12 months. Simultaneous heating and cooling, cycling valves and unstable dehumidification were found and fixed.</p>
-          <div class="proof__stat">
-            <span class="proof__num"><span data-count="20" data-from="0">20</span>%</span>
-            <span class="muted">average reduction in monthly energy consumption</span>
-          </div>
+          <h2 id="cs-title" class="h2" data-split>Fault detection that paid for itself in the energy bill.</h2>
+        </div>
+        <div class="cs__intro">
+          <p>At CSIRO’s High Resolution Plant Phenomics Centre we connected the Siemens BAS to SkySpark and ran a custom fault-detection rule set for 12 months. Simultaneous heating and cooling, cycling valves and unstable dehumidification were found and fixed.</p>
           <a href="/projects/csiro-plant-phenomics-centre/" class="btn">Read the case study <Arrow /></a>
         </div>
-        <div class="proof__chart">
+      </div>
+
+      <div class="cs__bento">
+        <figure class="cs__photo media" data-reveal="fade">
+          <img src="/media/real/csiro-sm.webp" srcset="/media/real/csiro-sm.webp 1000w, /media/real/csiro.webp 2200w" sizes="(max-width: 900px) 100vw, 60vw" alt="CSIRO sign at the Black Mountain campus in Canberra" loading="lazy" />
+          <figcaption class="cs__result">
+            <span class="cs__num"><span data-count="20" data-from="0">20</span>%</span>
+            <span class="cs__numlabel">average reduction in monthly energy consumption</span>
+            <dl class="cs__facts">
+              <div><dt>24 h</dt><dd>research facility</dd></div>
+              <div><dt>15</dt><dd>greenhouses</dd></div>
+              <div><dt>100+</dt><dd>refrigerated cabinets</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+
+        <div class="cs__card cs__chart" data-reveal="fade">
+          <p class="cs__cardtitle">Monthly energy use, Building 5</p>
           <EnergyChart />
         </div>
+
+        <figure class="cs__card cs__shot" data-reveal="fade">
+          <div class="cs__shotimg"><img src="/media/real/skyspark-sparks.webp" alt="SkySpark fault list for the Building 5 air handling units" loading="lazy" /></div>
+          <figcaption>SkySpark flagged temperature cycling, valve conflicts and supply air mismatches on each air handler, so the team knew exactly what to fix.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -119,25 +137,30 @@ const pillarImg = { control: '/media/walk/k5', optimise: '/media/walk/k6', maint
   </section>
 
   <!-- ============================================================ INDUSTRIES -->
-  <section class="section on-ink-2 inds" aria-labelledby="inds-title">
-    <div class="wrap inds__grid">
-      <div class="inds__sticky">
-        <div class="inds__frame media">
-          {industries.map((ind, i) => <img src={ind.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" class:list={[{ 'is-on': i === 0 }]} data-ind-img={i} />)}
-          <span class="ticks"><i></i><i></i><i></i><i></i></span>
-          <span class="ai-note">Illustrative</span>
+  <section class="on-ink-2 inds" aria-labelledby="inds-title" data-inds>
+    <div class="inds__pin">
+      <div class="wrap">
+        <SecHead index="05" label="Industries" />
+        <div class="inds__head">
+          <h2 id="inds-title" class="h2" data-split>Engineered for environments that can’t afford to fail.</h2>
+          <p class="inds__count" aria-hidden="true"><span data-inds-now>01</span> / {String(industries.length).padStart(2, '0')}</p>
         </div>
       </div>
-      <div class="inds__list">
-        <SecHead index="05" label="Industries" />
-        <h2 id="inds-title" class="h2" data-split>Engineered for environments that can’t afford to fail.</h2>
-        <ul>
+      <div class="inds__viewport" data-inds-viewport>
+        <ul class="inds__track" data-inds-track>
           {industries.map((ind, i) => (
-            <li class="ind" data-ind={i}>
+            <li class="icard">
               <a href={`/industries/${ind.slug}/`}>
-                <span class="tag">{String(i + 1).padStart(2, '0')}</span>
-                <span class="ind__name h3">{ind.name}</span>
-                <span class="ind__line muted">{ind.line}</span>
+                <div class="icard__media media">
+                  <img src={ind.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" />
+                  <span class="ai-note">Illustrative</span>
+                </div>
+                <div class="icard__body">
+                  <span class="icard__n">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 class="icard__name">{ind.name}</h3>
+                  <p class="icard__line">{ind.line}</p>
+                  <span class="icard__go">Explore <Arrow /></span>
+                </div>
               </a>
             </li>
           ))}
@@ -175,23 +198,12 @@ const pillarImg = { control: '/media/walk/k5', optimise: '/media/walk/k6', maint
     </div>
   </section>
 
-  <CtaBand image="/media/walk/k2-sm.webp" />
+  <CtaBand variant="simple" />
 </Base>
 
 <script>
   import { gsap, ScrollTrigger, reduced, isTouch } from '../scripts/core.js';
 
-  /* ---- pillar stacking ---- */
-  if (!reduced) {
-    const cards = gsap.utils.toArray('.pillar');
-    cards.forEach((card, i) => {
-      if (i === cards.length - 1) return;
-      gsap.to(card.querySelector('.pillar__card'), {
-        scale: 0.92, opacity: 0.35, ease: 'none',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
-      });
-    });
-  }
   // play loops only when visible
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     const v = e.target;
@@ -212,14 +224,34 @@ const pillarImg = { control: '/media/walk/k5', optimise: '/media/walk/k6', maint
     window.addEventListener('mousemove', (e) => { xTo(e.clientX); yTo(e.clientY); });
   }
 
-  /* ---- industries swap ---- */
-  const indImgs = document.querySelectorAll('[data-ind-img]');
-  document.querySelectorAll('[data-ind]').forEach((li) => {
-    const set = () => {
-      indImgs.forEach((im) => im.classList.toggle('is-on', im.dataset.indImg === li.dataset.ind));
-      document.querySelectorAll('[data-ind]').forEach((o) => o.classList.toggle('is-active', o === li));
-    };
-    ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: (s) => s.isActive && set() });
-    li.addEventListener('mouseenter', set);
-  });
+  /* ---- industries: horizontal card track, pinned on desktop ---- */
+  const inds = document.querySelector('[data-inds]');
+  if (inds) {
+    const track = inds.querySelector('[data-inds-track]');
+    const viewport = inds.querySelector('[data-inds-viewport]');
+    const now = inds.querySelector('[data-inds-now]');
+    const cards = [...track.children];
+    const setNow = (i) => { now.textContent = String(i + 1).padStart(2, '0'); };
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      const dist = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: inds.querySelector('.inds__pin'), pin: true, start: 'top top',
+          end: () => `+=${dist()}`, scrub: reduced ? true : 0.6, invalidateOnRefresh: true,
+          onUpdate: (self) => setNow(Math.min(cards.length - 1, Math.round(self.progress * (cards.length - 1)))),
+        },
+      });
+      return () => tween.scrollTrigger && tween.scrollTrigger.kill();
+    });
+    mm.add('(max-width: 900px)', () => {
+      const onScroll = () => {
+        const w = cards[0].getBoundingClientRect().width;
+        setNow(Math.min(cards.length - 1, Math.round(viewport.scrollLeft / w)));
+      };
+      viewport.addEventListener('scroll', onScroll, { passive: true });
+      return () => viewport.removeEventListener('scroll', onScroll);
+    });
+  }
 </script>
