@@ -1,1 +1,0 @@
-import{t as e}from"./core.BeeCWqY3.js";e();

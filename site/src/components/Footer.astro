@@ -1,37 +1,58 @@
 ---
 import Logo from './Logo.astro';
-import { company } from '../data/site.js';
+import { company, services, industries } from '../data/site.js';
 const year = new Date().getFullYear();
-const links = [
-  ['Capabilities', '/capabilities/'], ['Projects', '/projects/'], ['Industries', '/industries/'],
-  ['About', '/about/'], ['Work health & safety', '/whs/'], ['Contact', '/contact/'],
-];
 ---
 <footer class="ftr">
-  <div class="ftr__in">
-    <div class="ftr__brand">
-      <Logo />
-      <p class="muted">Building automation, switchboards, installation, energy analytics and service. Canberra and Newcastle since {company.founded}.</p>
+  <div class="wrap">
+    <div class="ftr__top grid">
+      <div class="ftr__brand">
+        <Logo />
+        <p class="muted">Building automation, energy analytics, switchboards, mechanical electrical installation and service. Engineered in Canberra since {company.founded}.</p>
+        <p class="tag tag--signal"><span class="dot"></span>Siemens Building Technologies Solution Partner</p>
+      </div>
+      <nav class="ftr__col" aria-label="Capabilities">
+        <p class="tag">Capabilities</p>
+        <ul>{services.map((s) => <li><a class="link-u" href={`/capabilities/${s.slug}/`}>{s.short}</a></li>)}</ul>
+      </nav>
+      <nav class="ftr__col" aria-label="Industries">
+        <p class="tag">Industries</p>
+        <ul>{industries.map((i) => <li><a class="link-u" href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+      </nav>
+      <nav class="ftr__col" aria-label="Company">
+        <p class="tag">Company</p>
+        <ul>
+          <li><a class="link-u" href="/about/">About</a></li>
+          <li><a class="link-u" href="/projects/">Projects</a></li>
+          <li><a class="link-u" href="/about/#awards">Awards</a></li>
+          <li><a class="link-u" href="/whs/">Work health & safety</a></li>
+          <li><a class="link-u" href="/locations/canberra/">Canberra</a></li>
+          <li><a class="link-u" href="/locations/newcastle/">Newcastle</a></li>
+          <li><a class="link-u" href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="ftr__nav" aria-label="Footer">
-      <ul>{links.map(([t, h]) => <li><a class="link-u" href={h}>{t}</a></li>)}</ul>
-    </nav>
-    <div class="ftr__offices">
+
+    <div class="ftr__offices grid">
       {company.offices.map((o) => (
-        <div>
-          <p class="tag">{o.city}</p>
-          <a href={`tel:${o.phoneHref}`} class="link-u">{o.phone}</a>
+        <div class="ftr__office">
+          <p class="tag">{o.city} · {o.coords}</p>
+          <address>{o.address.map((l) => <span>{l}</span>)}</address>
+          <a href={`tel:${o.phoneHref}`} class="ftr__phone link-u">{o.phone}</a>
         </div>
       ))}
-      <div>
+      <div class="ftr__office">
         <p class="tag">Email</p>
         <a href={`mailto:${company.offices[0].email}`} class="link-u">{company.offices[0].email}</a>
       </div>
     </div>
-  </div>
-  <div class="ftr__base">
-    <span class="tag">© {year} {company.legal} · ACN {company.acn}</span>
-    <span class="tag">{company.licences.map((l) => `${l.label} Lic. ${l.value}`).join(' · ')}</span>
-    <span class="tag"><a class="link-u" href="/privacy/">Privacy</a></span>
+
+    <div class="ftr__word" aria-hidden="true">Control&nbsp;&amp;&nbsp;Electric</div>
+
+    <div class="ftr__base">
+      <span class="tag">© {year} {company.legal} · ACN {company.acn}</span>
+      <span class="tag">{company.licences.map((l) => `${l.label} Lic. ${l.value}`).join(' · ')}</span>
+      <span class="tag"><a class="link-u" href="/privacy/">Privacy</a></span>
+    </div>
   </div>
 </footer>

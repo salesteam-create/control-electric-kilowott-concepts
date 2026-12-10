@@ -1,18 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import SecHead from '../components/SecHead.astro';
 import Arrow from '../components/Arrow.astro';
 import Walkthrough from '../components/Walkthrough.astro';
+import CtaBand from '../components/CtaBand.astro';
 import EnergyChart from '../components/EnergyChart.astro';
+import '../styles/home.css';
 import '../styles/light.css';
-import '../styles/landing.css';
-import { company, stats, pillars, serviceBySlug, projects, industries } from '../data/site.js';
+import { company, stats, chain, pillars, services, serviceBySlug, projects, industries } from '../data/site.js';
 
-const solutions = [
-  { ...pillars[0], img: '/media/walk/k5', line: 'Automation, switchboards and installation that make building services work as one system.' },
-  { ...pillars[1], img: '/media/walk/k6', line: 'Energy monitoring and fault detection that find waste and fix it in the control strategy.' },
-  { ...pillars[2], img: '/media/walk/k3', line: 'Service, support and spare parts that keep systems reliable for decades.' },
-];
-const featured = projects.filter((p) => p.img).slice(0, 6);
+const featured = projects.filter((p) => p.img).slice(0, 7);
+const pillarImg = { control: '/media/walk/k5', optimise: '/media/walk/k6', maintain: '/media/walk/k3' };
 ---
 <Base
   title="Building Automation, BMS & Energy Analytics | Canberra & Newcastle"
@@ -22,92 +20,124 @@ const featured = projects.filter((p) => p.img).slice(0, 6);
 >
   <Walkthrough />
 
-  <!-- 02 · dark focus card with stats -->
-  <section class="ln-sec" aria-labelledby="focus-title">
-    <div class="ln-wrap">
-      <div class="focus" data-reveal="fade">
-        <div class="focus__copy">
-          <p class="ln-idx"><b>/ 02</b><span>Our focus</span></p>
-          <h2 id="focus-title" class="ln-h">One team.<br />Every system.</h2>
-          <p class="focus__lead">For more than four decades we have engineered the systems that keep Canberra’s and Newcastle’s buildings comfortable, efficient and reliable.</p>
-          <a href="/about/" class="arrow-link">Our approach <Arrow /></a>
-        </div>
-        <div class="focus__media">
-          <img src="/media/walk/k2-sm.webp" srcset="/media/walk/k2-sm.webp 1000w, /media/walk/k2.webp 2200w" sizes="(max-width: 900px) 100vw, 45vw" alt="" loading="lazy" data-parallax="8" />
-          <span class="focus__coords tag">35.2809° S<br />149.1300° E</span>
-        </div>
-        <dl class="focus__stats">
-          {stats.map((s) => (
-            <div>
-              <dt><span data-count={s.value}>{s.value}</span>{s.suffix}</dt>
-              <dd>{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 · solutions -->
-  <section class="ln-sec" aria-labelledby="sol-title">
-    <div class="ln-wrap sol">
-      <div class="sol__intro">
-        <p class="ln-idx"><b>/ 03</b><span>Capabilities</span></p>
-        <h2 id="sol-title" class="ln-h">Solutions for<br />buildings that<br />can’t fail.</h2>
-        <p class="ln-muted">From design and switchboard manufacture to controls, analytics and decades of service, delivered by one specialist team.</p>
-        <a href="/capabilities/" class="btn btn--ghost">View all capabilities <Arrow /></a>
-      </div>
-      <div class="sol__cards">
-        {solutions.map((s, i) => (
-          <a class="scard" href={`/capabilities/${serviceBySlug[s.services[0]].slug}/`} data-reveal="fade">
-            <div class="scard__top">
-              <span class="tag">0{i + 1}</span>
-              <span class="scard__plus" aria-hidden="true"></span>
-            </div>
-            <h3 class="scard__title">{s.title}</h3>
-            <p class="scard__line">{s.line}</p>
-            <ul class="scard__list">
-              {s.services.map((slug) => <li>{serviceBySlug[slug].short}</li>)}
-            </ul>
-            <span class="scard__go" aria-hidden="true"><Arrow /></span>
-            <img class="scard__img" src={`${s.img}-sm.webp`} alt="" loading="lazy" />
-          </a>
+  <!-- ============================================================ INTRO -->
+  <section class="section on-paper intro">
+    <div class="wrap">
+      <SecHead index="01" label="Since 1980" />
+      <p class="intro__statement h2" data-scrub-words>
+        For more than four decades we have engineered the systems that keep Canberra’s and Newcastle’s buildings comfortable, efficient and reliable. Design, switchboards, installation, controls, analytics, commissioning and service, all under one roof.
+      </p>
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat" data-reveal="fade">
+            <dt class="stat__num"><span data-count={s.value}>{s.value}</span>{s.suffix}</dt>
+            <dd class="stat__label">{s.label}</dd>
+          </div>
         ))}
-      </div>
-      <div class="sol__inds">
-        <span class="tag">Industries</span>
-        <ul>
-          {industries.map((ind) => <li><a href={`/industries/${ind.slug}/`}>{ind.name}</a></li>)}
-        </ul>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ PILLARS -->
+  <section class="section pillars" aria-labelledby="pillars-title">
+    <div class="wrap">
+      <SecHead index="02" label="Capabilities" />
+      <h2 id="pillars-title" class="h1 pillars__title" data-split>Control. Optimise.<br />Maintain.</h2>
+    </div>
+    <div class="pillars__stack wrap">
+      {pillars.map((p, i) => (
+        <article class="pillar" style={`--i:${i}`}>
+          <div class="pillar__card">
+            <div class="pillar__media media">
+              <img src={`${pillarImg[p.key]}-sm.webp`} srcset={`${pillarImg[p.key]}-sm.webp 1000w, ${pillarImg[p.key]}.webp 2200w`} sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy" />
+              <span class="ai-note">Illustrative</span>
+            </div>
+            <div class="pillar__body">
+              <div class="pillar__top">
+                <span class="tag">{p.index}</span>
+                <h3 class="h1">{p.title}</h3>
+              </div>
+              <p class="lead">{p.line}</p>
+              <ul class="pillar__links">
+                {p.services.map((slug) => {
+                  const s = serviceBySlug[slug];
+                  return <li><a href={`/capabilities/${s.slug}/`}><span class="tag">{s.code}</span><span>{s.name}</span><Arrow /></a></li>;
+                })}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================================================ PROOF: CSIRO -->
+  <section class="section on-paper proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <SecHead index="03" label="Analytics in practice" />
+      <div class="proof__grid">
+        <div class="proof__copy">
+          <p class="tag">Case study · CSIRO Black Mountain</p>
+          <h2 id="proof-title" class="h2" data-split>Fault detection that paid for itself in the energy bill.</h2>
+          <p class="prose">At CSIRO’s High Resolution Plant Phenomics Centre, a 24-hour research facility with 15 greenhouses and more than 100 refrigerated cabinets, we connected the Siemens BAS to SkySpark and ran a custom fault-detection rule set for 12 months. Simultaneous heating and cooling, cycling valves and unstable dehumidification were found and fixed.</p>
+          <div class="proof__stat">
+            <span class="proof__num"><span data-count="20" data-from="0">20</span>%</span>
+            <span class="muted">average reduction in monthly energy consumption</span>
+          </div>
+          <a href="/projects/csiro-plant-phenomics-centre/" class="btn">Read the case study <Arrow /></a>
+        </div>
+        <div class="proof__chart">
+          <EnergyChart />
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 · proof + projects -->
-  <section class="ln-sec" aria-labelledby="proof-title">
-    <div class="ln-wrap proof2">
-      <article class="proof2__card" data-reveal="fade">
-        <p class="ln-idx"><b>/ 04</b><span>Analytics in practice</span></p>
-        <div class="proof2__head">
-          <h2 id="proof-title" class="ln-h ln-h--sm">Fault detection that paid for itself.</h2>
-          <p class="proof2__num"><span data-count="20" data-from="0">20</span>%</p>
+  <!-- ============================================================ PROJECTS -->
+  <section class="section projects-home" aria-labelledby="projects-title">
+    <div class="wrap">
+      <SecHead index="04" label="Selected projects" />
+      <div class="projects-home__head">
+        <h2 id="projects-title" class="h1" data-split>Trusted where<br />performance matters.</h2>
+        <a href="/projects/" class="arrow-link">All projects <Arrow /></a>
+      </div>
+      <ul class="plist" data-plist>
+        {featured.map((p, i) => (
+          <li class="plist__item" data-reveal="fade">
+            <a href={p.caseStudy ? `/projects/${p.slug}/` : '/projects/'} data-img={p.imgSm}>
+              <span class="tag">{String(i + 1).padStart(2, '0')}</span>
+              <span class="plist__name">{p.name}</span>
+              <span class="plist__loc muted">{p.location}</span>
+              <span class="tag plist__sector">{p.sector}</span>
+              <img class="plist__thumb" src={p.imgSm} alt="" loading="lazy" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="plist__float" data-plist-float aria-hidden="true"><img alt="" /></div>
+  </section>
+
+  <!-- ============================================================ INDUSTRIES -->
+  <section class="section on-ink-2 inds" aria-labelledby="inds-title">
+    <div class="wrap inds__grid">
+      <div class="inds__sticky">
+        <div class="inds__frame media">
+          {industries.map((ind, i) => <img src={ind.img.replace('.webp', '-sm.webp')} alt="" loading="lazy" class:list={[{ 'is-on': i === 0 }]} data-ind-img={i} />)}
+          <span class="ticks"><i></i><i></i><i></i><i></i></span>
+          <span class="ai-note">Illustrative</span>
         </div>
-        <p class="ln-muted">Average reduction in monthly energy use at CSIRO’s High Resolution Plant Phenomics Centre, after we connected the Siemens BAS to SkySpark and ran a custom fault-detection rule set for 12 months.</p>
-        <EnergyChart compact />
-        <a href="/projects/csiro-plant-phenomics-centre/" class="arrow-link">Read the case study <Arrow /></a>
-      </article>
-      <div class="proof2__projects">
-        <div class="proof2__ph">
-          <p class="tag">Selected projects</p>
-          <a href="/projects/" class="arrow-link">All projects <Arrow /></a>
-        </div>
+      </div>
+      <div class="inds__list">
+        <SecHead index="05" label="Industries" />
+        <h2 id="inds-title" class="h2" data-split>Engineered for environments that can’t afford to fail.</h2>
         <ul>
-          {featured.map((p) => (
-            <li data-reveal="fade">
-              <a href={p.caseStudy ? `/projects/${p.slug}/` : '/projects/'}>
-                <img src={p.imgSm} alt="" loading="lazy" />
-                <span class="proof2__pn">{p.name}<small>{p.location} · {p.sector}</small></span>
-                <Arrow />
+          {industries.map((ind, i) => (
+            <li class="ind" data-ind={i}>
+              <a href={`/industries/${ind.slug}/`}>
+                <span class="tag">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ind__name h3">{ind.name}</span>
+                <span class="ind__line muted">{ind.line}</span>
               </a>
             </li>
           ))}
@@ -116,29 +146,80 @@ const featured = projects.filter((p) => p.img).slice(0, 6);
     </div>
   </section>
 
-  <!-- 05 · closing block -->
-  <section class="ln-sec ln-sec--end" aria-labelledby="end-title">
-    <div class="ln-wrap close">
-      <div class="close__media">
-        <img src="/media/walk/k6-sm.webp" alt="" loading="lazy" data-parallax="10" />
-        <p class="tag close__tag">Built for the<br />long run</p>
+  <!-- ============================================================ PARTNER + LOCATIONS -->
+  <section class="section locs" aria-labelledby="locs-title">
+    <div class="wrap">
+      <SecHead index="06" label="Local engineering" />
+      <div class="locs__intro">
+        <h2 id="locs-title" class="h2" data-split>Two branches. Local engineers who know your building.</h2>
+        <div class="partner" data-reveal="fade">
+          <p class="tag tag--signal"><span class="dot"></span>Siemens Building Technologies</p>
+          <p>Appointed Solution Partner for Canberra and Newcastle, installing Siemens BMCS since {company.siemensSince}, with full access to Siemens engineering back-up, product support and training.</p>
+        </div>
       </div>
-      <div class="close__copy">
-        <p class="ln-idx"><b>/ 05</b><span>Local engineering</span></p>
-        <h2 id="end-title" class="ln-h">Engineers<br />who know<br /><span>your building.</span></h2>
-        <p class="ln-muted">Branches in Canberra and Newcastle, and a Siemens Solution Partner since {company.siemensSince}.</p>
-        <a href="/about/" class="btn btn--ghost">About us <Arrow /></a>
+      <div class="locs__grid">
+        {company.offices.map((o) => (
+          <a class="loc" href={`/locations/${o.slug}/`}>
+            <div class="loc__media media">
+              <img src={`/media/p-${o.slug}.webp`} alt={`${o.city} at dusk`} loading="lazy" data-parallax="14" />
+            </div>
+            <div class="loc__body">
+              <p class="tag">{o.coords}</p>
+              <h3 class="h1">{o.city}</h3>
+              <p class="muted">{o.role}. {o.address.join(', ')}</p>
+              <span class="arrow-link">{o.region} <Arrow /></span>
+            </div>
+          </a>
+        ))}
       </div>
-      <a class="close__cta" href="/contact/">
-        <span class="close__ctat">Let’s build<br />what’s next</span>
-        <span class="close__ring"><Arrow /></span>
-      </a>
     </div>
   </section>
+
+  <CtaBand image="/media/walk/k2-sm.webp" />
 </Base>
 
 <script>
-  // energy chart draw-in
-  const chart = document.querySelector('[data-echart]');
-  if (chart) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { chart.classList.add('is-drawn'); o.disconnect(); } }, { threshold: 0.3 }).observe(chart);
+  import { gsap, ScrollTrigger, reduced, isTouch } from '../scripts/core.js';
+
+  /* ---- pillar stacking ---- */
+  if (!reduced) {
+    const cards = gsap.utils.toArray('.pillar');
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return;
+      gsap.to(card.querySelector('.pillar__card'), {
+        scale: 0.92, opacity: 0.35, ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 15%', scrub: true },
+      });
+    });
+  }
+  // play loops only when visible
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.15 });
+  document.querySelectorAll('video[data-autoplay]').forEach((v) => io.observe(v));
+
+  /* ---- project list hover image ---- */
+  const float = document.querySelector('[data-plist-float]');
+  if (float && !isTouch) {
+    const img = float.querySelector('img');
+    const xTo = gsap.quickTo(float, 'x', { duration: 0.6, ease: 'power3' });
+    const yTo = gsap.quickTo(float, 'y', { duration: 0.6, ease: 'power3' });
+    document.querySelectorAll('[data-plist] a').forEach((a) => {
+      a.addEventListener('mouseenter', () => { img.src = a.dataset.img; gsap.to(float, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'expo.out' }); });
+      a.addEventListener('mouseleave', () => gsap.to(float, { autoAlpha: 0, scale: 0.9, duration: 0.4 }));
+    });
+    window.addEventListener('mousemove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+  }
+
+  /* ---- industries swap ---- */
+  const indImgs = document.querySelectorAll('[data-ind-img]');
+  document.querySelectorAll('[data-ind]').forEach((li) => {
+    const set = () => {
+      indImgs.forEach((im) => im.classList.toggle('is-on', im.dataset.indImg === li.dataset.ind));
+      document.querySelectorAll('[data-ind]').forEach((o) => o.classList.toggle('is-active', o === li));
+    };
+    ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: (s) => s.isActive && set() });
+    li.addEventListener('mouseenter', set);
+  });
 </script>

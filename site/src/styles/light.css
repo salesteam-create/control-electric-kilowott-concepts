@@ -34,6 +34,8 @@ body.t-light {
 .t-light .curtain { background: #f4f3f0; }
 
 /* footer */
+.t-light .ftr { background: #fff; }
+.t-light .ftr__word { background: linear-gradient(180deg, rgba(18, 21, 25, 0.1), rgba(18, 21, 25, 0) 92%); -webkit-background-clip: text; background-clip: text; }
 .t-light .menu { background: #f4f3f0; }
 .t-light .menu-open .hdr { color: var(--stone); }
 
